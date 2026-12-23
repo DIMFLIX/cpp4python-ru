@@ -18,7 +18,7 @@ python scripts/ru_catalog.py check
 python scripts/assemble_ru.py build
 ```
 
-В Debian/Ubuntu подойдёт пакет `fonts-liberation` или `fonts-liberation2` в зависимости от версии дистрибутива. Если шрифты лежат нестандартно, задайте `LIBERATION_FONT_DIR` — путь к каталогу с `LiberationSans-Regular.ttf`, `LiberationSans-Bold.ttf` и `LiberationMono-Regular.ttf`. Входной `upstream/cpp-for-python-programmers.epub` уже включён: сборка не требует скачивать книгу или подключать сторонний сервис. Файл результата — `dist/cpp-for-python-programmers-ru.epub`.
+В Debian/Ubuntu подойдёт пакет `fonts-liberation` или `fonts-liberation2` в зависимости от версии дистрибутива. Если шрифты лежат нестандартно, задайте `LIBERATION_FONT_DIR` — путь к каталогу с `LiberationSans-Regular.ttf`, `LiberationSans-Bold.ttf` и `LiberationMono-Regular.ttf`. Входной `upstream/cpp-for-python-programmers.epub` уже включён: сборка не требует скачивать книгу или подключать сторонний сервис. Файл результата — `dist/cpp-for-python-programmers-ru.epub`. Готовые EPUB и PDF публикуются в GitHub Releases; сам каталог `dist/` в Git не входит.
 
 Запустите [EPUBCheck](https://www.w3.org/publishing/epubcheck/) отдельно, например `java -jar /path/to/epubcheck.jar dist/cpp-for-python-programmers-ru.epub`. Для проверки уже собранного файла без перезаписи: `python scripts/assemble_ru.py audit`.
 

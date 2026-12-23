@@ -4,4 +4,4 @@ __pycache__/
 .env
 .env.*
 .DS_Store
-/dist/ru-sample-*.png
+/dist/

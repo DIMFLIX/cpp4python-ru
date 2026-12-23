@@ -4,10 +4,10 @@
 
 ## Скачать книгу
 
-- **[EPUB](dist/cpp-for-python-programmers-ru.epub)** — рекомендуемый формат для читалок. Для Kindle загрузите файл через [Send to Kindle](https://www.amazon.com/sendtokindle), затем синхронизируйте устройство.
-- **[PDF](dist/cpp-for-python-programmers-ru.pdf)** — версия с фиксированной вёрсткой для небольшого экрана.
+- **[EPUB](https://github.com/DIMFLIX/cpp4python-ru/releases/download/v1.0.0/cpp-for-python-programmers-ru.epub)** — рекомендуемый формат для читалок. Для Kindle загрузите файл через [Send to Kindle](https://www.amazon.com/sendtokindle), затем синхронизируйте устройство.
+- **[PDF](https://github.com/DIMFLIX/cpp4python-ru/releases/download/v1.0.0/cpp-for-python-programmers-ru.pdf)** — версия с фиксированной вёрсткой для небольшого экрана.
 
-Файлы лежат прямо в репозитории: можно скачать их по отдельности (кнопка скачивания файла) или забрать весь проект через **Code → Download ZIP**.
+Файлы EPUB и PDF приложены к релизу, а контрольные суммы лежат в [Releases](https://github.com/DIMFLIX/cpp4python-ru/releases). Исходники и инструкцию можно скачать через **Code → Download ZIP** или клонировав репозиторий.
 
 ## Об издании
 
