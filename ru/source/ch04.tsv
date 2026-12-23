@@ -1,0 +1,132 @@
+ch04-001	4. Functions
+ch04-003	Functions
+ch04-004	[[1]]Defining C++ Functions
+ch04-005	In general, we can hide the details of any computation by defining a function. A function definition requires a name, a group of parameters, a return type, and a body. It may either return a variable, value, or nothing (specified by the keyword void). For example, the simple function defined below returns an integer which is the double of the value you pass into it.
+ch04-006	[[1+]]C++ · Implementation of the timesTwo function[[1-]]
+ch04-007	The syntax for this function definition includes the name, [[1]], and a parenthesized list of formal parameters and their types. For this function an [[2]] named [[3]] is the only formal parameter, which suggests that [[4]] needs only one piece of data to do its work. The details, hidden “inside the box,” simply compute the result of [[5]] and return it. We can invoke or call the [[6]] function by asking the C++ to evaluate it, passing an actual parameter value, in this case, [[7]]. Note that the call to [[8]] returns an integer that can in turn be passed to another invocation.
+ch04-008	Let us look at a similar function.
+ch04-009	[[1+]]C++ · Implementation of the timesTwoVoid function[[1-]]
+ch04-010	The [[1]] function behaves very similarly to [[2]]. However, there is one key difference between them. Instead of the [[3]] in [[4]], [[5]] has a [[6]] in front of its function definition. Unlike [[7]], [[8]] is a non-fruitful function meaning it does not return a value even though it can still print something out.
+ch04-011	We could go a step further and implement our own square root function by using a well-known technique called “Newton’s Method.” Newton’s Method for approximating square roots performs an iterative computation that converges on the correct value. The equation [[1]] takes a value [[2]] and repeatedly guesses the square root by making each [[3]] the [[4]] in the subsequent iteration. The initial guess used here is [[5]]. [[6+]][[7+]]Listing 1[[7-]][[6-]] shows a function definition that accepts a value [[8]] and returns the square root of [[9]] after making 20 guesses. Again, the details of Newton’s Method are hidden inside the function definition and the user does not have to know anything about the implementation to use the function for its intended purpose. [[10+]][[11+]]Listing 1[[11-]][[10-]] also shows the use of the // characters as a comment marker. Any characters that follow the // on a line are ignored.
+ch04-012	[[1+]]Listing 1[[1-]]
+ch04-013	[[1+]]C++ · Newton’s Method for finding Square Root[[1-]]
+ch04-016	What is the correct return type of the function above [[1+]]int main()[[1-]]?
+ch04-017	void
+ch04-018	int
+ch04-019	dog
+ch04-020	dogWalk
+ch04-022	[[1]]Parameter Passing: by Value versus by Reference
+ch04-023	In all of the functions we have written thus far, we have used a function calling mechanism called [[1+]]pass by value[[1-]]. Calling a function by value involves copying the contents of the arguments into the memory locations of the corresponding formal parameters. If the function changes the values of the parameters, the original contents in the memory referenced by the arguments of the calling function do not change.
+ch04-024	Consider the following two function definitions:
+ch04-025	When the function [[1]] executes, it calls [[2]] with the variable [[3+]]myVar[[3-]] having the value 10. Within [[4]], the value of 10 is copied from [[5+]]myVar[[5-]] to the formal parameter [[6+]]inputVar[[6-]], so the value of [[7+]]nextVar[[7-]] is 10x2, or 20. The next statement changes the contents of [[8+]]inputVar[[8-]] to 4, so the [[9]] statement within this function produces the output:
+ch04-026	Notice what happens when [[1]] ends and execution returns to [[2]]. The contents of [[3+]]myVar[[3-]] is [[4+]]still the same[[4-]], as the location for [[5+]]myVar[[5-]] differs from where [[6+]]inputVar[[6-]] is stored. Thus, [[7+]]myVar[[7-]] still has the value 10, and the [[8]] statement after the function call will produce the output:
+ch04-027	In other words, any changes to the variables are local to the function, which is exactly what we want.
+ch04-028	However, there is a problem.
+ch04-029	We have seen examples of C++ functions that return no value or a single value. How about when we want the function to return [[1+]]more[[1-]] than one value? We need another function calling mechanism called [[2+]]pass by reference[[2-]]. When using this mechanism, the actual location in memory referenced by the arguments are sent rather than the values in that location. To let the compiler know that you intend to use pass by reference, you attach an “&” to the end of the type name in the formal parameter list in the function declaration and header. When you do this, any changes to the values of the parameters will change the value of the arguments as well.
+ch04-030	An example of a function where this is useful is a function that takes two values as input and swaps their order. Consider the following program fragment of a function called [[1]] that swaps its two inputs and the [[2]] function that calls [[3]].
+ch04-031	[[1+]]C++ · Pass by Reference[[1-]]
+ch04-032	For this program [[1+]][[2+]]Swap Inputs[[2-]][[1-]] to reverse the order of the integers the users types in, the function [[3]] must be able to change the values of the arguments. Try removing one or both of the “&” ‘s in this code to see what happens.
+ch04-033	Analyze the program and answer the question that involves parameter passing below:
+ch04-036	What is the difference between [[1+]]func1[[1-]] and [[2+]]func2[[2-]]? Check all that apply.
+ch04-037	func2 is a pass-by-reference function, meaning that the values passed into the function are the direct memory references of the original variables.
+ch04-038	func1 is a pass-by-reference function, meaning that the values passed into the function are the direct memory references of the original variables.
+ch04-039	func1 is a pass-by-value value function, meaning that the values passed into the function are copies of the original variables.
+ch04-040	func2 is a pass-by-value value function, meaning that the values passed into the function are copies of the original variables.
+ch04-043	Why does adding the “&” to parameters in the [[1+]]func[[1-]] function cause the output to be a different result?
+ch04-044	The “&” forces variables to change in the global scope, resulting in the two variables not exclusively changing inside of the function.
+ch04-045	The “&” passes the location where the two variables are stored, resulting in the two variables switching memory references.
+ch04-046	The “&” in this function is incorrectly used, resulting in an overlapping memory reference.
+ch04-047	None of the above
+ch04-049	[[1]]Arrays as Parameters in Functions
+ch04-050	An array is a collection data type that is the ancestor of the Python list. We will discuss arrays in more detail in the next chapter. Functions can be used with [[1+]]array parameters[[1-]] to maintain a structured design. However, a formal parameter for an array is neither a call-by-value nor a call-by-reference, but a new type of parameter pass called an array parameter. In a function definition, an array parameter looks like a pass-by-value parameter because there is no ampersand symbol (&), but the variable name is instead followed by a set of square brackets ([ and ]).
+ch04-051	The following example function returns the average hours worked over the array of integers (note that we need to also pass in the number of elements in that array because the array parameter [[1+]]list[][[1-]] does not include that information):
+ch04-052	Array parameters look like [[1+]]pass by value[[1-]], but they are effectively similar to [[2+]]pass by reference[[2-]] parameters. When they execute, the functions with these parameters do not make private copies of the arrays. Instead, the reference is passed to reduce the impact on memory. Arrays can therefore always be permanently changed when passed as arguments to functions.
+ch04-053	After a call to the following function, each element in the third array argument is equal to the sum of the corresponding two elements in the first and second arguments:
+ch04-054	Upon further examination, we can see that the first two arrays do not change values. To prevent ourselves from accidentally modifying any of these arrays, we can add the modifier [[1]] in the function head:
+ch04-055	These changes would ensure that the compiler will then not accept any statements within the function’s definition that potentially modify the elements of the arrays [[1+]]first[[1-]] or [[2+]]second[[2-]].
+ch04-056	[[1]]Function Overloading
+ch04-057	[[1+]]Function overloading[[1-]] is the ability to create multiple functions with identical names but different implementations. Not all languages support function overloading. Python does not, for example.
+ch04-058	In C++ programming, two or more functions can have same name when they can be distinguished by the parameters. Hence, C++ allows function overloading when either the data types of the parameters differ or the number of parameters differ.
+ch04-059	Overloading is a nice feature of the C++ language. Python does not offer function overloading, so accomplishing the same task in Python requires a different technique.
+ch04-060	See the following example where an optional parameter is used to accomplish the same task.
+ch04-062	[[1+]]C++ · function overloading in C++[[1-]]
+ch04-064	[[1+]]Python · Function Overloading in Python[[1-]]
+ch04-066	What are benefits of function overloading?
+ch04-067	Helps keep consintency in the way your functions are named across your program.
+ch04-068	Functions that do similar tasks differ based on parameters rather than by name.
+ch04-069	A function in essence can fulfill multiple tasks depending on the parameters.
+ch04-070	Removes the limit on how many parameters can be written or passed.
+ch04-072	Self Check
+ch04-073	Here’s a self check that really covers everything so far. You may have heard of the infinite monkey theorem? The theorem states that a monkey hitting keys at random on a typewriter keyboard for an infinite amount of time will almost surely type a given text, such as the complete works of William Shakespeare. Well, suppose we replace a monkey with a C++ function. How long do you think it would take for a C++ function to generate just one sentence of Shakespeare? The sentence we’ll shoot for is: “methinks it is like a weasel”
+ch04-074	You’re not going to want to run this one in the browser, so fire up your favorite C++ IDE. The way we’ll simulate this is to write a function that generates a string that is 28 characters long by choosing random letters from the 26 letters in the alphabet plus the space. We’ll write another function that will score each generated string by comparing the randomly generated string to the goal. Hint: You will need to import the <random> library for this.
+ch04-075	A third function will repeatedly call generate and score, then if 100% of the letters are correct we are done. If the letters are not correct then we will generate a whole new string. To make it easier to follow your program’s progress this third function should print out the best string generated so far and its score every 1000 tries.
+ch04-076	Self Check Challenge
+ch04-077	See if you can improve upon the program in the self check by keeping letters that are correct and only modifying one character in the best string so far. This is a type of algorithm in the class of ‘hill climbing’ algorithms, that is we only keep the result if it is better than the previous one.
+ch04-078	[[1]]Summary
+ch04-079	Like Python, C++ supports the use of functions.
+ch04-080	In C++, a function definition requires a name, a group of parameters, a return type, and a body.
+ch04-081	Non-fruitful functions in C++ must contain the keyword [[1]] in its function definition.
+ch04-082	You can pass variables by value as well as by reference in C++ functions. Passing by reference utilizes the use of pointers.
+ch04-083	Pass by reference is useful when you require a function to return multiple variables.
+ch04-084	To pass an array to a function you need to use an array parameter. The array parameter is denoted by the array variable name followed by set of square brackets ([ and ]).
+ch04-085	[[1]]Glossary
+ch04-086	argument
+ch04-087	the data passed to parameter.
+ch04-088	keyword that makes a variable or value constant and unchanging.
+ch04-089	function
+ch04-090	a section of code that performs a procedure and is usually named.
+ch04-091	overloading
+ch04-092	specifying more than one definition for the same function name within the same scope.
+ch04-093	parameter
+ch04-094	a variable in a function or method definition that accepts data passed from an argument.
+ch04-095	pointer
+ch04-096	a value that indicates a place in a computer’s memory.
+ch04-097	Keyword indicating a function has no return value.
+ch04-098	[[1]]Matching
+ch04-100	Drag each glossary term to its’ corresponding definition.
+ch04-102	argument
+ch04-103	const
+ch04-104	function
+ch04-105	overloading
+ch04-106	parameter
+ch04-107	reference
+ch04-108	void
+ch04-110	indicates a function has no return value.
+ch04-111	indicates a variable or value is unchanging.
+ch04-112	Section of code that performs a procedure and usually is named meaningfully.
+ch04-113	Variable in a function or method definition that accepts data passed from an argument.
+ch04-114	Value that indicates an address in a computer’s memory.
+ch04-115	Specifying more than one definition for the same function name.
+ch04-116	Data passed to parameter.
+ch04-118	4. Functions
+ch04-121	[[1+]]A.[[1-]] Correct, nothing is returned!
+ch04-122	[[1+]]B.[[1-]] Not quite, check the value preceding the name of the function!
+ch04-123	[[1+]]C.[[1-]] Not quite, dog is not even a data type!
+ch04-124	[[1+]]D.[[1-]] Not quite, that is the name of the function itself!
+ch04-128	[[1+]]A.[[1-]] Correct!
+ch04-129	[[1+]]B.[[1-]] No, func1 is simply using copies of the original variables as input because it is not using “&.”
+ch04-130	[[1+]]C.[[1-]] Correct!
+ch04-131	[[1+]]D.[[1-]] No, func2 is using the direct memory references of the original variables because its input parameters are using “&.”
+ch04-135	[[1+]]A.[[1-]] No, “&” has nothing to do with altering integers in the global scope.
+ch04-136	[[1+]]B.[[1-]] Correct!
+ch04-137	[[1+]]C.[[1-]] No, the use of “&” here is correct. Read over the active code 4 example earlier in the section.
+ch04-138	[[1+]]D.[[1-]] No, one of the above is definitely true.
+ch04-142	[[1+]]A.[[1-]] Take a look at the other answers as well…
+ch04-143	[[1+]]B.[[1-]] Take a look at the other answers as well…
+ch04-144	[[1+]]C.[[1-]] Take a look at the other answers as well…
+ch04-145	[[1+]]D.[[1-]] Wrong! Function overloading has nothing to do with removing the limit of parameters.
+ch04-148	argument
+ch04-149	Data passed to parameter.
+ch04-150	const
+ch04-151	indicates a variable or value is unchanging.
+ch04-152	function
+ch04-153	Section of code that performs a procedure and usually is named meaningfully.
+ch04-154	overloading
+ch04-155	Specifying more than one definition for the same function name.
+ch04-156	parameter
+ch04-157	Variable in a function or method definition that accepts data passed from an argument.
+ch04-158	reference
+ch04-159	Value that indicates an address in a computer’s memory.
+ch04-160	void
+ch04-161	indicates a function has no return value.
+ch04-162	Feedback shows incorrect matches.

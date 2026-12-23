@@ -1,0 +1,116 @@
+ch03-001	3. Control Structures
+ch03-003	Control Structures
+ch03-004	[[1]]Conditionals
+ch03-005	Conditional statements in Python and C++ are very similar.
+ch03-006	[[1]]Simple if
+ch03-007	In Python, we write a simple if statement in the following way:
+ch03-008	In C++ this same pattern is simply written as:
+ch03-009	Once again you can see that in C++ the curly braces define a block rather than indentation. In C++ the parenthesis around the condition are required because [[1]] is technically a function that evaluates to [[2]] or [[3]].
+ch03-010	[[1]]if else
+ch03-011	The if-else statement in Python looks like this:
+ch03-012	In C++ this is written as:
+ch03-013	[[1]]elif
+ch03-014	C++ does not have an elif pattern like Python. In C++ you can get the functionality of an elif statement by nesting if and else. Here is a simple example in both Python and C++.
+ch03-016	In C++ we have a couple of ways to write this
+ch03-018	We can get closer to the look of the elif statement in C++ by taking advantage of the C++ rule that a single statement does not need to be enclosed in curly braces. Since the if is the only statement used in each else we can get away with the following.
+ch03-020	[[1]]Check Yourself
+ch03-022	T/F: It is necessary to have an else statement after an if statement. (Hint: Test it out in the code above.)
+ch03-023	True
+ch03-024	False
+ch03-026	[[1]]switch
+ch03-027	C++ also supports a [[1]] statement that acts something like the elif statement of Python under certain conditions because the statement takes cases and checks the validity of the case against the code. It uses cases instead of conditions and the case must be based on integers or a user-defined data type called an enumerated constant.
+ch03-028	To write the grade program using a switch statement we would use the following:
+ch03-030	Frankly, the [[1]] statement is not used very often. It is not as powerful as the [[2]] model because the switch variable can only be compared for equality with an integer or something called an enumerated constant. Second it is very easy to forget to put in the [[3]] statement. Note above how cases 10 and 9 are coded together. If the break statement is left out then then the next alternative will be automatically executed. For example if the grade was 95 and the [[4]] was omitted from the [[5]] alternative then the program would print out both (A and B.) So, you might want to just avoid it and use if…
+ch03-031	[[1]]Check Yourself
+ch03-033	When indicating the condition for a C++ if statement, what symbols are used?
+ch03-034	Any set of matching braces may be used.
+ch03-035	none of the above
+ch03-038	When using a switch, what prevents all the cases from passing as correct?
+ch03-039	Ending statements with ;
+ch03-040	Using a break statement
+ch03-041	Enclosing each cases with { }
+ch03-042	Setting a default case
+ch03-045	What symbol is used to indicate the “and” in C++ such as in a compound condition?
+ch03-046	and
+ch03-048	[[1]]While Loops
+ch03-049	As we noted earlier, algorithms require two important control structures: iteration and selection. Both of these are supported by Python in various forms. The programmer can choose the statement that is most useful for the given circumstance.
+ch03-050	For repeating a block of code, C++ provides a standard [[1]] and [[2]] constructs. The [[3]] construct repeats a body of code as long as a condition is true. For example,
+ch03-051	prints out the phrase “Hello, world” five times. The condition on the [[1]] statement is evaluated at the start of each repetition. If the condition is [[2]], the body of the statement will execute.
+ch03-052	The [[1]] statement is a very general purpose iterative structure that we will use in a number of different algorithms. In many cases, a compound condition will control the iteration. A fragment such as
+ch03-053	would cause the body of the statement to be executed only in the case where both parts of the condition are satisfied due to the and operator ([[1]]). The value of the variable [[2]] would need to be less than or equal to 10 and the value of the variable [[3]] would need to be [[4]] ([[5]] is [[6]]) so that [[7]] results in [[8]].
+ch03-054	Here are some of the logical operators that are useful for true-false boolean statements in C++.
+ch03-055	These are the same as we saw in earlier chapters.
+ch03-057	Using the code above please select the answer that should appear.
+ch03-058	“0” is written 1 time.
+ch03-059	“Hello world!” is written 1 time.
+ch03-060	“Hello world!” is written infinitely many times.
+ch03-061	None of the above.
+ch03-063	[[1]]For Loops
+ch03-064	Even though the [[1]] type of construct is very useful in a wide variety of situations, another iterative structure, the [[2]] statement, can be used to iterate across a range of values easily. A [[3]] statement allows us to write a loop that is executed a specific number of times.
+ch03-066	In the example above, the [[1+]]hello world[[1-]] statement is executed 10 times.
+ch03-067	A common use of the [[1]] construct is to implement [[2+]]certain[[2-]] repetition over a range of values.
+ch03-069	The code will use [[1]] five times. The value of the variable [[2]] will start at 0 and go through the full sequence of values 0,1,2,3,4. This value is then squared and printed.
+ch03-070	[[1]]Check yourself
+ch03-072	Using the code above please select the answer that should appear?
+ch03-073	Runtime error
+ch03-074	all of the above
+ch03-076	[[1]]Summary
+ch03-077	Like Python C++ also supports the [[1]] conditional statements, and they behave the same way as they do in a Python program.
+ch03-078	Unlike Python, C++ does not support the use of the [[1]] statement. However, you can get the functionality of an [[2]] statement by nesting [[3]] and [[4]] statements in C++.
+ch03-079	C++ also supports a [[1]] statement that acts something like the elif statement of Python under certain conditions.
+ch03-080	C++ supports the use of Boolean expressions in [[1]] statements.
+ch03-081	[[1]]Glossary
+ch03-082	Terminates the current block of code and resumes the program outside of it.
+ch03-083	A condition in a switch statement for a variable to be tested against.
+ch03-084	conditional
+ch03-085	A statement that tests whether a condition is true or false
+ch03-086	loop
+ch03-087	A series of instructions repeated infinitely or until a condition is met.
+ch03-088	A statement that tests a variable against possible conditions for it.
+ch03-089	[[1]]Matching
+ch03-091	Drag each glossary term to its’ corresponding definition.
+ch03-093	break
+ch03-094	case
+ch03-095	conditional
+ch03-096	loop
+ch03-097	switch
+ch03-099	Statement that tests a variable against possible conditions for it.
+ch03-100	Terminates the current block of code and resumes the program outside of it.
+ch03-101	Statement that tests whether a condition is true or false .
+ch03-102	Condition in a switch statement for a variable to be tested against.
+ch03-103	Series of instructions repeated infinitely or until a condition is met.
+ch03-105	3. Control Structures
+ch03-108	[[1+]]A.[[1-]] Not quite, try modifying the code above to test it out.
+ch03-109	[[1+]]B.[[1-]] Good job!
+ch03-113	[[1+]]A.[[1-]] No. Try again.
+ch03-114	[[1+]]B.[[1-]] No. Try again.
+ch03-115	[[1+]]C.[[1-]] Right!
+ch03-116	[[1+]]D.[[1-]] No. Try again.
+ch03-117	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch03-121	[[1+]]A.[[1-]] No. This is always needed.
+ch03-122	[[1+]]B.[[1-]] Good job!
+ch03-123	[[1+]]C.[[1-]] No. Try again.
+ch03-124	[[1+]]D.[[1-]] No. This is a good idea, but it will not help.
+ch03-128	[[1+]]A.[[1-]] No, this means “or”.
+ch03-129	[[1+]]B.[[1-]] No, this is Python.
+ch03-130	[[1+]]C.[[1-]] No, this means “not”
+ch03-131	[[1+]]D.[[1-]] Very good!
+ch03-135	[[1+]]A.[[1-]] Take a look at the cout line.
+ch03-136	[[1+]]B.[[1-]] Take a closer look at the while loop
+ch03-137	[[1+]]C.[[1-]] Right! because counter is never greater than one, thus making the while loop infinite.
+ch03-138	[[1+]]D.[[1-]] Not quite, take another look.
+ch03-142	[[1+]]A.[[1-]] Good Job!
+ch03-143	[[1+]]B.[[1-]] Not quite, take another look at the operation happening in the cout line
+ch03-144	[[1+]]C.[[1-]] Not quite, take another look at the for loop
+ch03-145	[[1+]]D.[[1-]] Not quite, take another look at the operation happening in the cout line
+ch03-148	break
+ch03-149	Terminates the current block of code and resumes the program outside of it.
+ch03-150	case
+ch03-151	Condition in a switch statement for a variable to be tested against.
+ch03-152	conditional
+ch03-153	Statement that tests whether a condition is true or false .
+ch03-154	loop
+ch03-155	Series of instructions repeated infinitely or until a condition is met.
+ch03-156	switch
+ch03-157	Statement that tests a variable against possible conditions for it.
+ch03-158	Feedback shows incorrect matches.

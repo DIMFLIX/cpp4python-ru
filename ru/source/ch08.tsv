@@ -1,0 +1,274 @@
+ch08-001	8. Graphics in C++
+ch08-003	Graphics in C++
+ch08-004	[[1]]Introduction
+ch08-005	C++ is designed with the principal that speed is more important than safety and error-checking. This differs from languages like Python, which is considerably more restrictive in regards to aspects such as memory allocations and resource management. C++ is translated to “machine language” when it is compiled, which is a step skipped by Python. Python skips this step in favor of immediate interpretation of the code itself.
+ch08-006	This difference is what allows C++ to be as fast as it is, which also makes it particularly good for graphically-intensive applications. Graphical applications heavily leverage memory management to display every pixel you see on your screen. Python does not allow for the creation of arrays like in C++, which are just “chunks” of memory of a fixed size. Furthermore, running directly on the hardware allows C++ to communicate better with other components of your computer, such as your graphics processing unit, or “GPU”. This is one of many reasons C++ is considered an industry standard for high-performance graphics applications, such as video games or software used for visual effects in movies.
+ch08-007	[[1]]What are Turtles?
+ch08-008	Turtle graphics are a popular and simple way for introducing programming to beginners. It was part of the original Logo programming language developed by Wally Feurzeig, Seymour Papert, and Cynthia Solomon in 1967.
+ch08-009	Imagine turtles as being a digital marker used for drawing various shapes, images, and designs. Drawing with Turtles can be as basic as a simple triangle and as complex as a highly detailed fractal image. Nearly all commands used when drawing with Turtles are as simple as telling your Turtle to move forward, backward, left, and right in as few or many steps as desired.
+ch08-010	The [[1]] library is commonly used in Python. This chapter will cover a close analog for turtle graphics between Python and C++, the [[2]] library.
+ch08-011	[[1]]Turtles in C++
+ch08-012	Python is particularly well-suited for educational purposes due to its wide array of built in tools and good documentation. These things are particularly lacking in regards to C++, as many of the built-in tools require complicated syntax and deep understanding of the language itself. One of these tools is the [[1]] library, which is very well suited for educational purposes because it offers live, interactive, and visual representations of your code.
+ch08-013	Visual representations afford students an opportunity to observe a facet of computer science from an alternative point of view: rather than waiting anxiously for the print statement to come around after your program churns, you get a visual representation of the concept itself. This is particularly useful for abstract concepts such as recursion and iteration.
+ch08-014	For C++, a library called [[1]] is used to provide an equivalent of Python’s [[2]]. It acts as a close replacement to provide easy to use graphics to C++, while maintaining the objects and commands you might be used to in Python. It was developed by Jesse Walker-Schadler at Berea College during the summer of 2019, and can be found on GitHub here: [[3]]
+ch08-015	Below is a comparison of the two versions, C++ and Python, which do the same thing. Try running both and comparing how the code looks between the two versions.
+ch08-019	How might students benefit from having a visual representation such as C-Turtle? Check all that apply.
+ch08-020	Students receive instant feedback and gratification for their work.
+ch08-021	Students will pay less attention to how their code works, and more attention to its end result.
+ch08-022	Students get more acquainted with RGB values common in web development.
+ch08-023	Students will be more comfortable working with concepts they are used to, such as Turtles.
+ch08-025	[[1]]Turtle & TurtleScreen
+ch08-026	Turtles must exist on a [[1]] to be used. This is a significant difference from Python, as you are required to create your own screen [[2+]]before[[2-]] creating a [[3]] object.
+ch08-027	Closing a [[1]] works exactly how it does in Python. For this chapter, only [[2]] is used. Calling it is not completely necessary, as it is also called automatically if it, or an equivalent method, hasn’t been called. When working outside of the textbook, the [[3]] method is also available.
+ch08-028	Turtles are based on the following premise: “There is a turtle on a canvas with a colored pen attached to their tail.” In this case, the [[1+]]canvas[[1-]] is a [[2]]. This Turtle will follow any command you give it, which consist of telling it to go certain directions, what color of pen to use, when to raise or lower its pen, and others. Below is an outline of commonly used methods when working with turtles.
+ch08-029	Method Name
+ch08-030	Description
+ch08-031	turtle.left
+ch08-032	turns the turtle a certain number of units to the left.
+ch08-033	turtle.right
+ch08-034	turns the turtle a certain number of units to the right.
+ch08-035	turtle.penup
+ch08-036	raises the paint pen on the end of the turtle’s tail.
+ch08-037	turtle.pendown
+ch08-038	lowers the paint pen on the end of the turtle’s tail.
+ch08-039	turtle.fillcolor
+ch08-040	tells the turtle what color the inside of the shape will be.
+ch08-041	turtle.beginfill
+ch08-042	tells the turtle to begin filling a shape as it moves.
+ch08-043	turtle.endfill
+ch08-044	tells the turtle to finish filling the shape it has created as it moved.
+ch08-045	turtle.pencolor
+ch08-046	tells the turtle what color it will draw with.
+ch08-047	turtle.width
+ch08-048	tells the turtle how large of a paint pen to use.
+ch08-049	turtle.speed
+ch08-050	tells the turtle how fast it should go, faster or slower than the hare.
+ch08-051	turtle.back
+ch08-052	moves the turtle back a number of units.
+ch08-053	turtle.forward
+ch08-054	moves the turtle forward a number of units.
+ch08-055	turtle.goto
+ch08-056	tells the turtle to move to a specific coordinate.
+ch08-057	turtle.write
+ch08-058	tells the turtle to write some kind of text.
+ch08-059	Many of these methods are used alongside one-another to create different images. All of the [[1]] settings you may be familiar with from Python are also available in CTurtle. All speeds are measured on a range of 1 to 10, the latter being the fastest and the former being the slowest. The exception is the fastest speed, [[2]], which is set to 0 just as it is for Python’s equivalent [[3]]. The [[4]] prefix represents “Turtle Speed”.
+ch08-060	Python Turtle Name
+ch08-061	C-Turtle Name
+ch08-062	Speed
+ch08-063	“fastest”
+ch08-064	TS_FASTEST
+ch08-065	“fast”
+ch08-066	TS_FAST
+ch08-067	“normal”
+ch08-068	TS_NORMAL
+ch08-069	“slow”
+ch08-070	TS_SLOW
+ch08-071	“slowest”
+ch08-072	TS_SLOWEST
+ch08-073	Consider the following annotated example.
+ch08-075	The expected output would be a purple square in the center of the turtle’s canvas. If you have experience with Turtles in Python, a lot of what you see in the example should look familiar. If not, don’t worry! It will all be covered in this chapter.
+ch08-076	The order of operations given to a turtle is important, as some actions must be completed one after another. A good example of this is the [[1]] and [[2]] pattern, which must be called in that specified order to actually fill a shape.
+ch08-078	Construct a program that fills a green triangle using begin_fill and end_fill using the example code above as a guide.
+ch08-080	There are 14 commonly used methods for Turtles. Many of them have names that indicate what they do. See if you can match each method description with their names!
+ch08-082	Match the turtle method descriptions to the methods they belong to.
+ch08-084	turn to the left.
+ch08-085	turn to the right.
+ch08-086	pick pen up.
+ch08-087	put pen down.
+ch08-088	what color to fill drawing with.
+ch08-089	start filling the shape.
+ch08-090	stops filling the shape.
+ch08-091	change the pen color.
+ch08-092	change the pen size.
+ch08-093	change the speed
+ch08-095	turtle.pendown
+ch08-096	turtle.beginfill
+ch08-097	turtle.width
+ch08-098	turtle.fillcolor
+ch08-099	turtle.penup
+ch08-100	turtle.speed
+ch08-101	turtle.endfill
+ch08-102	turtle.pencolor
+ch08-103	turtle.right
+ch08-104	turtle.left
+ch08-106	[[1]]Geometry, Shapes, and Stamps
+ch08-107	Every basic shape in [[1]] is a set of coordinates. Within the [[2]] library we have the choice of a select few shapes that we can me our Turtles inhabit. To change the appearance of your Turtle, you can use [[3]] to set your Turtle to one of four default shapes, or a custom shape. [[4]] features four default shapes, [[5]], [[6]], [[7]], and [[8]].
+ch08-108	The following code example shows how to set the shape of a turtle by giving it the name of a shape.
+ch08-109	Given that all primitive shapes are defined as a collection of points, all of the default shapes are also defined this way. Polygons, for custom and default shapes, must have their points defined in counter-clockwise order to appear correctly. This is due to the mathematics behind filling arbitrary shapes, and is a limitation almost all computer graphics need to abide by. Consider the order of their points in the following table, and how they could be considered “counter-clockwise”. They are in order from top to bottom, and one edge exists between the first last points for each of these shapes. Please note that positive Y coordinates are [[1+]]lower[[1-]] on the screen, while negative Y coordinates are [[2+]]higher[[2-]] on the screen. Coordinates at the origin– that is, coordinate 0x, 0y– is at the “point” or “tip” of the turtle. This is why most of the default shapes have their first coordinate there.
+ch08-110	triangle
+ch08-111	indented_triangle
+ch08-112	square
+ch08-113	arrow
+ch08-114	Using the default [[1]] shape as an example, Figure 1 shows the nature of the counter-clockwise order.
+ch08-115	All points must be oriented, in order and in a leftwards direction, relative to the center of the entire shape.
+ch08-116	[[1+]]Figure 1: Indented Triangle Definition[[1-]]
+ch08-117	The example code below illustrates how to create your own shape. We use the [[1]] class to represent our shape. For this example, we take the [[2]] default shape and make every Y coordinate negative to make it appear upside-down.
+ch08-118	The following code is a full example for setting your turtle to a custom shape. Feel free to mess around with the coordinates of the polygon, you might surprise yourself with what shape you end up with!
+ch08-120	Stamps provide a way to make several copies of the shape of the turtle across the screen without having to trace each shape individually with the turtle. This can be used for a variety of visual effects, however it is often used as a time-saving utility. Stamps can be placed with the [[1]] method of Turtle objects, which returns an integer that acts as the [[2+]]ID[[2-]] of the stamp that has been placed. The [[3]] method of the Turtle object can be used to delete a single stamp from the screen, while the [[4]] method is used to delete multiple stamps at once.
+ch08-121	The following code is a full example showing how to combine custom shapes with stamp placement.
+ch08-123	[[1]]Advanced Features
+ch08-124	Turtles are a large tool, and thus have a lot of options dictating how they function. Some features and functionality are more complicated than others, relating to the inner workings of turtles themselves. A few of these include the [[1]] and [[2]] methods, and also screen modes.
+ch08-125	Screen modes dictate the direction of angle measurements. This means that, depending on which mode a [[1]] object is in, positive angles could represent clockwise rotations or counterclockwise rotations. The [[2]] method for [[3]] allows you to set which mode a screen is in.
+ch08-126	Mode
+ch08-127	Default Rotation
+ch08-128	Positive Angles
+ch08-129	SM_STANDARD
+ch08-130	East
+ch08-131	Counterclockwise
+ch08-132	SM_LOGO
+ch08-133	North
+ch08-134	Clockwise
+ch08-135	Regarding angles, Turtles can use both [[1+]]degrees[[1-]] and [[2+]]radians[[2-]] for their rotations. You can choose between the two using the [[3]] and [[4]] methods for the Turtle object. By default, all angles are measured in [[5+]]degrees[[5-]]. This option only effects methods regarding rotation, such as [[6]] and [[7]].
+ch08-136	The [[1]] method is used to control how many times the Turtle is actually drawn on the screen. This method belongs to the [[2]] object, and effects all turtles that are on the screen. The [[3]] in the method represents the input, only allowing the [[4]] to display one frame out every [[5]].
+ch08-137	This can be combined with the [[1]] method available to turtles to achieve [[2+]]very[[2-]] quickly drawn images. The maximum speed a Turtle can have, [[3]], completely disables animation for Turtles between movements and rotations. This allows the [[4]] setting to directly relate to the total number of actions the turtle makes. The actions the turtle takes happen regardless of whether or not they are actually shown on the screen.
+ch08-138	A frame of animation is added for almost every action a turtle takes, regardless of whether or not the turtle is moving or adding something to the screen. This includes methods like [[1]] and [[2]], which don’t do anything visually but do tell the turtle to start or stop tracking its own movements.
+ch08-139	Consider the following example and related questions.
+ch08-141	How many frames of animation does the above code create?
+ch08-143	Similarly to tracer settings, every action a turtle takes is also added to the [[1+]]undo queue[[1-]]. This allows it to keep track of actions it is performing over a period of time. The queue is only allowed to grow to a certain size, starting at 100 actions total. This is modifiable through the [[2]] method that belongs to turtles. Every action is added, even if the action doesn’t change anything visually. This feature is comparable to the “undo” tool available in most text editors. Turtles can “undo” their progress with the [[3]] method.
+ch08-145	How many actions will be in the turtle’s undo queue for the code above?
+ch08-147	[[1]]Python’s turtle vs C-Turtle
+ch08-148	[[1]] varies from the Python [[2]] library primarily in syntax. Most of the methods are exactly the same between implementations, however there are a few notable differences between the two. Colors, for example, must be surrounded by curly brackets (e.g, ‘{’ and ‘}’) when referring to them by a name such as “red”, “green”, or “blue”. You can also ask for a random color by using the string “random”.
+ch08-149	Unlike in Python, the [[1]] method does not allow you to specify a font nor size. In contrast to Python, C++ finds it much more challenging to handle fonts because operating systems deal with them in a complex way. Furthermore, there is no “world” screen mode like there is in Python. Normally, this would allow you to specify the “bounds” of your canvas (e.g, specify minimum and maximum coordinates for your canvas).
+ch08-150	Default shapes are also different and somewhat limited in comparison. Python offers six shapes by default, being “arrow”, “circle”, “turtle”, “square”, “triangle”, and “classic”. [[1]], on the other hand, offers four shapes by default: “arrow”, “triangle”, “indented triangle”, and “square”.
+ch08-151	There are a few utility methods available in [[1]] that are not available in Python, such as [[2]] and [[3]]. The former of the two, [[4]], simply adds to the X and Y coordinate position of the turtle. If your turtle is at coordinate 600x, 400y and [[5]] is called with coordinate 50x and -50y, the turtle’s final position would be 650x, 350y. The latter of the two, [[6]], returns the point exactly between two other points. See the examples below.
+ch08-152	[[1]]Practical Application - Tessellation
+ch08-153	Art takes a variety of forms, ranging from abstract to realistic, and consisting of an impossibly wide variety of materials. Ancient Sumerians would dye and dry small pieces of clay to create mosaics. These mosaics were often composed of shapes and patterns that would overlap without any gaps in between them. This art form is known today as tessellation, which can be observed in any modern building that is composed of bricks, or any floor covered in ceramic tiles. Mosaics are defined by their interlocking shapes, however, what these shapes are made of‒ or, the medium‒ varies depending on the artist.
+ch08-154	The common mediums for this art form have changed over time, ranging from pieces of clay to pieces of wood. More recently, digital mediums have been used as an effective alternative to physical materials. Turtles are one of many such digital mediums, and are often used to create images rich in repetitive features. Your task will be to create a mosaic-like tessellating image using turtles.
+ch08-155	Consider the following examples.
+ch08-158	You must create a similar image with the following criteria:
+ch08-159	There must not be four edges in your chosen shape, but 3 or 5+ is fine.
+ch08-160	There must be no more than two colors for the shapes in the image.
+ch08-162	[[1]]Summary
+ch08-163	Turtles, originally from the Logo programming language, is used as an educational tool. It relates to a conceptual “turtle” that runs around on a canvas and draws things.
+ch08-164	Python’s turtle is a great way to start coding, and until recently, C++ did not have the capability of such a library due to the complexity and required understanding of its syntax.
+ch08-165	Turtles have a variety of commands that are self-describing such as “forward” or “back”. Almost everything that was available to use in Python for Turtles is also available in C++.
+ch08-166	The two versions of the Turtle library differ mainly in syntax, such as differences in entering color codes, and the limited variety of preset shapes available in C++. However, C++ has a few extra utilities not available in Python.
+ch08-167	Turtles provide methods to alter their inner workings, including some control over how many frames of animation are shown with [[1]] method.
+ch08-168	Every shape created and used by Turtles are a set of coordinates. We can change the shape of our turtles by using the [[1]] method to one of four default shapes, or by manually entering coordinates and creating your own.
+ch08-169	[[1]]Check Yourself
+ch08-172	How large would the undo queue be for the above code example?
+ch08-175	What kind of shape does the above activecode create?
+ch08-176	Circle
+ch08-177	No shape
+ch08-178	Pentagon
+ch08-179	Star
+ch08-182	You can have more than one turtle on one screen.
+ch08-183	True
+ch08-184	False
+ch08-186	[[1]]Glossary
+ch08-187	back
+ch08-188	Moves the turtle backwards a specified number of units.
+ch08-189	beginfill
+ch08-190	Begins to fill the shape indicated by the path the turtle takes after calling it.
+ch08-191	delay
+ch08-192	Adds a delay at the end of the frame.
+ch08-193	endfill
+ch08-194	Finishes filling the shape the turtle has outlined since calling [[1]].
+ch08-195	fillcolor
+ch08-196	Tells the turtle what collor to fill the object it is drawing.
+ch08-197	forward
+ch08-198	Tells the turtle to go forward a certin number of units.
+ch08-199	goto
+ch08-200	Moves the turtle to a specified coordinate on the canvas.
+ch08-201	left
+ch08-202	Turns the turtle to the left a specified number of units.
+ch08-203	pencolor
+ch08-204	Tells the turtle what color it will draw the outline as.
+ch08-205	penup
+ch08-206	Tells the turtle to pick up its paintbrush.
+ch08-207	pendown
+ch08-208	Tells the turtle to put its paintbrush down.
+ch08-209	right
+ch08-210	Turns the turtle to the right a specified number of units.
+ch08-211	speed
+ch08-212	Tells the turtle how fast to draw.
+ch08-213	undo queue
+ch08-214	A queue of actions the turtle has previously taken.
+ch08-215	width
+ch08-216	Tells the turtle how wide its paintbrush should be.
+ch08-217	write
+ch08-218	Tells the turtle to write text at its current position.
+ch08-219	[[1]]Matching
+ch08-222	what color to fill drawing with.
+ch08-223	start filling the shape.
+ch08-224	stops filling the shape.
+ch08-225	change the paintbrush color.
+ch08-226	change the paintbrush size.
+ch08-227	change the speed
+ch08-228	move backward.
+ch08-229	move forward.
+ch08-230	move to a specific coordinate.
+ch08-231	write some text to the canvas.
+ch08-233	turtle.forward
+ch08-234	turtle.write
+ch08-235	turtle.fillcolor
+ch08-236	turtle.beginfill
+ch08-237	turtle.back
+ch08-238	turtle.endfill
+ch08-239	turtle.pencolor
+ch08-240	turtle.goto
+ch08-241	turtle.speed
+ch08-242	turtle.width
+ch08-244	8. Graphics in C++
+ch08-247	[[1+]]A.[[1-]] Correct!
+ch08-248	[[1+]]B.[[1-]] Incorrect, because equal thought must be put into the usage of Turtles as well as the outcome.
+ch08-249	[[1+]]C.[[1-]] Incorrect, because RGB values are not the focus or reason behind using Turtles.
+ch08-250	[[1+]]D.[[1-]] Correct!
+ch08-255	turn to the left.
+ch08-256	turtle.left
+ch08-257	turn to the right.
+ch08-258	turtle.right
+ch08-259	pick pen up.
+ch08-260	turtle.penup
+ch08-261	put pen down.
+ch08-262	turtle.pendown
+ch08-263	what color to fill drawing with.
+ch08-264	turtle.fillcolor
+ch08-265	start filling the shape.
+ch08-266	turtle.beginfill
+ch08-267	stops filling the shape.
+ch08-268	turtle.endfill
+ch08-269	change the pen color.
+ch08-270	turtle.pencolor
+ch08-271	change the pen size.
+ch08-272	turtle.width
+ch08-273	change the speed
+ch08-274	turtle.speed
+ch08-278	[[1+]]A.[[1-]] Incorrect! Consider how many actions the turtle takes in the for loop.
+ch08-279	[[1+]]B.[[1-]] Incorrect! Consider the tracer setting for the screen.
+ch08-280	[[1+]]C.[[1-]] Correct!
+ch08-281	[[1+]]D.[[1-]] Incorrect! Consider how many actions the turtle takes in the for loop.
+ch08-285	[[1+]]A.[[1-]] Incorrect! Consider how many actions the turtle takes in the for loop.
+ch08-286	[[1+]]B.[[1-]] Correct!
+ch08-287	[[1+]]C.[[1-]] Incorrect! Consider how many actions the turtle takes in the for loop.
+ch08-288	[[1+]]D.[[1-]] Incorrect! Consider how many actions the turtle takes in the for loop.
+ch08-292	[[1+]]A.[[1-]] No, think about how many times fill is used…
+ch08-293	[[1+]]B.[[1-]] Correct!
+ch08-294	[[1+]]C.[[1-]] Incorrect! Consider that almost everything a turtle does is an action, even filling.
+ch08-295	[[1+]]D.[[1-]] Incorrect! Consider that there are some actions in a for loop.
+ch08-299	[[1+]]A.[[1-]] Incorrect! Consider how many times the for-loop iterates…
+ch08-300	[[1+]]B.[[1-]] Incorrect! The turtle’s pen is always down.
+ch08-301	[[1+]]C.[[1-]] Incorrect! Consider the angle the turtle turns every iteration.
+ch08-302	[[1+]]D.[[1-]] Correct!
+ch08-306	[[1+]]A.[[1-]] Correct!
+ch08-307	[[1+]]B.[[1-]] Incorrect!
+ch08-310	what color to fill drawing with.
+ch08-311	turtle.fillcolor
+ch08-312	start filling the shape.
+ch08-313	turtle.beginfill
+ch08-314	stops filling the shape.
+ch08-315	turtle.endfill
+ch08-316	change the paintbrush color.
+ch08-317	turtle.pencolor
+ch08-318	change the paintbrush size.
+ch08-319	turtle.width
+ch08-320	change the speed
+ch08-321	turtle.speed
+ch08-322	move backward.
+ch08-323	turtle.back
+ch08-324	move forward.
+ch08-325	turtle.forward
+ch08-326	move to a specific coordinate.
+ch08-327	turtle.goto
+ch08-328	write some text to the canvas.
+ch08-329	turtle.write

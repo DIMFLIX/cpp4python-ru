@@ -1,0 +1,85 @@
+index-001	Index
+index-002	Index
+index-003	Symbols
+index-004	[[1+]][[2+]]#include[[2-]][[1-]]
+index-005	A
+index-006	[[1+]][[2+]]address-of[[2-]][[1-]]
+index-007	[[1+]][[2+]]argument[[2-]][[1-]]
+index-008	[[1+]][[2+]]array[[2-]][[1-]]
+index-009	[[1+]][[2+]]atomic data type[[2-]][[1-]]
+index-010	B
+index-011	[[1+]][[2+]]back[[2-]][[1-]]
+index-012	[[1+]][[2+]]beginfill[[2-]][[1-]]
+index-013	[[1+]][[2+]]bool[[2-]][[1-]]
+index-014	[[1+]][[2+]]break[[2-]][[1-]]
+index-015	C
+index-016	[[1+]][[2+]]c-string[[2-]][[1-]]
+index-017	[[1+]][[2+]]case[[2-]][[1-]]
+index-018	[[1+]][[2+]]char[[2-]][[1-]]
+index-019	[[1+]][[2+]]cin[[2-]][[1-]]
+index-020	[[1+]][[2+]]collection[[2-]][[1-]]
+index-021	[[1+]][[2+]]comment[[2-]][[1-]]
+index-022	[[1+]][[2+]]compiler[[2-]][[1-]]
+index-023	[[1+]][[2+]]conditional[[2-]][[1-]]
+index-024	[[1+]]const[[1-]]
+index-025	[[1+]][[2+]](immutable)[[2-]][[1-]]
+index-026	[[1+]][[2+]]cout[[2-]][[1-]]
+index-027	D
+index-028	[[1+]][[2+]]delay[[2-]][[1-]]
+index-029	[[1+]][[2+]]dereference[[2-]][[1-]]
+index-030	[[1+]][[2+]]double[[2-]][[1-]]
+index-031	[[1+]][[2+]]dynamically typed[[2-]][[1-]]
+index-032	E
+index-033	[[1+]][[2+]]End-Of-File(EOF)[[2-]][[1-]]
+index-034	[[1+]][[2+]]endfill[[2-]][[1-]]
+index-035	[[1+]][[2+]]exception[[2-]][[1-]]
+index-036	F
+index-037	[[1+]][[2+]]fillcolor[[2-]][[1-]]
+index-038	[[1+]][[2+]]float[[2-]][[1-]]
+index-039	[[1+]][[2+]]forward[[2-]][[1-]]
+index-040	[[1+]][[2+]]function[[2-]][[1-]]
+index-041	G
+index-042	[[1+]][[2+]]goto[[2-]][[1-]]
+index-043	H
+index-044	[[1+]][[2+]]hash table[[2-]][[1-]]
+index-045	[[1+]][[2+]]header[[2-]][[1-]]
+index-046	I
+index-047	[[1+]][[2+]]int[[2-]][[1-]]
+index-048	[[1+]][[2+]]interpreter[[2-]][[1-]]
+index-049	L
+index-050	[[1+]][[2+]]left[[2-]][[1-]]
+index-051	[[1+]][[2+]]logic error[[2-]][[1-]]
+index-052	[[1+]][[2+]]loop[[2-]][[1-]]
+index-053	M
+index-054	[[1+]][[2+]]machine code[[2-]][[1-]]
+index-055	[[1+]][[2+]]member function[[2-]][[1-]]
+index-056	N
+index-057	[[1+]][[2+]]non-const (mutable)[[2-]][[1-]]
+index-058	O
+index-059	[[1+]][[2+]]overloading[[2-]][[1-]]
+index-060	P
+index-061	[[1+]][[2+]]parameter[[2-]][[1-]]
+index-062	[[1+]][[2+]]pencolor[[2-]][[1-]]
+index-063	[[1+]][[2+]]pendown[[2-]][[1-]]
+index-064	[[1+]][[2+]]penup[[2-]][[1-]]
+index-065	[[1+]][[2+]]pointer[[2-]][[1-]]
+index-066	R
+index-067	[[1+]][[2+]]right[[2-]][[1-]]
+index-068	[[1+]][[2+]]runtime error[[2-]][[1-]]
+index-069	S
+index-070	[[1+]][[2+]]set[[2-]][[1-]]
+index-071	[[1+]][[2+]]speed[[2-]][[1-]]
+index-072	[[1+]][[2+]]statically typed[[2-]][[1-]]
+index-073	[[1+]][[2+]]stream[[2-]][[1-]]
+index-074	[[1+]][[2+]]string[[2-]][[1-]]
+index-075	[[1+]][[2+]]switch[[2-]][[1-]]
+index-076	[[1+]][[2+]]syntax error[[2-]][[1-]]
+index-077	U
+index-078	[[1+]][[2+]]undo queue[[2-]][[1-]]
+index-079	V
+index-080	[[1+]][[2+]]vector[[2-]][[1-]]
+index-081	[[1+]][[2+]]void[[2-]][[1-]]
+index-082	W
+index-083	[[1+]][[2+]]width[[2-]][[1-]]
+index-084	[[1+]][[2+]]word[[2-]][[1-]]
+index-085	[[1+]][[2+]]write[[2-]][[1-]]

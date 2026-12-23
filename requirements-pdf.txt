@@ -1,0 +1,3 @@
+-r requirements.txt
+playwright==1.66.0
+PyMuPDF==2.2

@@ -1,0 +1,128 @@
+ch06-001	6. Input and Output
+ch06-003	Input and Output
+ch06-004	[[1]]File Handling
+ch06-005	File handling in C++ also uses a [[1]] in a similar way to the cout and cin functions of [[2]]. The library that allows for input and output of files is [[3]].
+ch06-006	You must declare any file streams before you use them to read and write data. For example, the following statements inform the compiler to create a stream called [[1]] that is an input-file-stream object, [[2]], and another called [[3]] that is an output-file-stream object, [[4]].
+ch06-007	[[1]]Member Functions and Precision
+ch06-008	A function that is associated with a certain type of object is called a [[1+]]member function[[1-]] of that object. You have already used member functions [[2]] and [[3]] for formatting our output streams using [[4]]. These functions are included briefly below:
+ch06-009	[[1]]File Operations
+ch06-010	Having created a stream with the declaration above, we can connect it to a file (i.e. open the file) using the member function [[1]]. For example, the following statement will allow the C++ program to open the file called “myFile.txt”, assuming a file named that exists in the current directory, and connect [[2]] to the beginning of the file:
+ch06-011	Once connected, the program can read from that file. Pictorially, this is what happens:
+ch06-013	the [[1]] class also has an [[2]] member function, but it is defined differently. Consider the following statement:
+ch06-014	Pictorally, we get a stream of data flowing out of the program:
+ch06-016	Because out_stream is an object of type [[1]], connecting it to the file named “anotherFile.txt” will create that file if it does not exist. If the file “anotherFile.txt” already exists, it will be wiped and replaced with whatever is fed into the output stream.
+ch06-017	To disconnect the [[1]] in_stream from whatever file it opened, we use its [[2]] member function:
+ch06-018	To close the file for [[1]], we use its [[2]] function, which also adds an end-of-file marker to indicate where the end of the file is:
+ch06-019	Answer the question below concerning the use of the [[1]] library:
+ch06-021	Say you wanted to add some text to a file that already has important information on it. Would it be a good idea to first use [[1]] to open the file?
+ch06-022	Yes, ofstream is required to edit the file.
+ch06-023	Yes, using ifstream will wipe the file clean without using ofstream first.
+ch06-024	No, using ofstream on a file that already has information on it will clear the entire file.
+ch06-025	No, ofstream is exclusively used for reading files.
+ch06-027	[[1]]Dealing with I/O Failures
+ch06-028	File operations, such as opening and closing files, are often a source of runtime errors for various reasons. Well-written programs always should include error checking and Handling routines for possible problems dealing with files. Error checking and handling generally involves the programmer inserting statements in functions that perform I/O to check if any of the operations have failed. In C (the predecessor to C++), the system call to open a file returns a value after the function is called. A negative number means the operation failed for some reason, which the program can check to see if reading from a file is alright. In C++, a simple error checking mechanism is provided by the member function [[1]]:
+ch06-029	This function returns [[1]] only if the previous stream operation for in_stream was not successful, such as if we tried to open a non-existent file. If a failure has occured, in_stream may be in a corrupted state and it is best not to attempt any more operations with it.
+ch06-030	The following example code fragment safely quits the program entirely in case an I/O operation fails:
+ch06-031	[[1+]]File Handling 1 — example from the authors’ PreTeXt edition.[[1-]]
+ch06-032	Original browser exercise: [[1+]]File Handling 1[[1-]].
+ch06-033	After opening the “myFile.txt” file, the [[1]] conditional checks to see if there was an error. If so, the program will output the apologetic error message and then exit. The [[2]] function from the library [[3]] enables the program to terminate at that point and have it return a “1” versus a “0”, indicating an Error has occurred.
+ch06-034	For more on Error Handling, see section 1.11.
+ch06-035	[[1]]Reading and Writing with File Streams
+ch06-036	As file I/O streams work in a similar way to [[1]] and [[2]], the operators “>>” and “<<” perform the same direction of data for files, with the exact same syntax.
+ch06-037	For example, execution of the following statement will write the number 25, a line break, the number 15, and another line break into the out_stream output stream.
+ch06-038	The line break after the value 25 is important because data in a text file is typically seperated by a space, tab, or a line break. Without the line break, the value 2515 will be placed in the file, and subsequent read operations on that file would consider 2515 as a single value. For example, suppose that after the previous statement, the program opens the same file with the input stream in_stream. The following statement would put the number 25 into the variable [[1]].
+ch06-039	[[1]]The End-Of-File (EOF) for Systems that Implement eof()
+ch06-040	So far, the assumption was that the programmer knew exactly how much data to read from an open file. However, it is common for a program to keep reading from a file without any idea how much data exists. Most versions of C++ incorporate an end-of-file (EOF) flag at the end of the file to let programs know when to stop. Otherwise, they could read data from a different file that happened to be right after it in the hard drive, which can be disastrous.
+ch06-041	Many development environments have I/O libraries that define how the member function eof() works for ifstream variables to test if this flag is set to [[1]] or [[2]]. Typically, one would like to know when the EOF has not been reached, so a common way is a negative boolean value. An alternative implementation is to keep reading using the >> operator; if that operation was successful (i.e. there was something in the file that was read), this success is interpreted as a 1 (true).
+ch06-042	Incidentally, that is why if you forget the second equals sign in a comparison between a variable and a value, you are assigning the value to the variable, which is a successful operation, which means the condition ends up evaluating to [[1]].
+ch06-043	The following two code fragments highlight the possibilities:
+ch06-044	Using the [[1]] member function
+ch06-045	Using the >> operator
+ch06-046	Here is an example of a program that essentially uses the second technique mentioned above to read all the numbers in a file and output them in a neater format. The [[1]] loop to scan through a file is located in the [[2]] function.
+ch06-047	This is the [[1]] inputed into the [[2]].
+ch06-048	And this is the expected output
+ch06-049	Original browser exercise: [[1+]]File Handling 2[[1-]].
+ch06-050	The input file [[1]] must be in the same directory (folder) as the program in order for it to open successfully. The program will create a file called “neat.dat” to output the results.
+ch06-052	What are good use cases for EOFs in C++ programming?
+ch06-053	To keep a program from writing into other files.
+ch06-054	To keep a program from stopping.
+ch06-055	To make sure you do not overflow into temporary buffer.
+ch06-056	To stop an input files stream.
+ch06-058	[[1]]Passing Streams as Parameters
+ch06-059	In the above program, you see that the input and output streams are passed to the file via [[1]]. This fact may at first seem like a surprising choice until you realize that a stream must be changed in order to read from it or write to it. In other words, as streams “flow”, they are changed. For this reason, all streams will always be passed by reference.
+ch06-060	[[1]]File Names and C-Strings
+ch06-061	In modern versions of C++, you can use the <string> library for filenames, but earlier versions of C++ required the use of C-strings. The program above will try to open the file called “rawdata.txt” and output its results to a file called “neat.dat” every time it runs, which is not very flexible. Ideally, the user should be able to enter filenames that the program will use instead of the same names. We have previously talked about the [[1]] data type that allows users to store and manipulate a single character at a time. A sequence of characters such as “myFileName.dat” can be stored in an array of chars called a [[2]], which can be declared as follows:
+ch06-062	This declaration creates a variable called [[1]] that can hold a string of length up to [[2]]-1 characters. The square brackets after the variable name indicate to the compiler the maximum number of character storage that is needed for the variable. A [[3]] or [[4]] character terminates the C-string, without the system knowing how much of the array is actually used.
+ch06-063	Warnings:
+ch06-064	The number of characters for a c-string must be one greater than the number of actual characters!
+ch06-065	Also, LEN must be an integer number or a declared const int, it cannot be a variable.
+ch06-066	[[1+]]C-strings[[1-]] are an older type of string that was inherited from the C language, and people frequently refer to both types as “strings”, which can be confusing.
+ch06-067	Typically, [[1]] from the [[2]] library should be used in all other cases when not working with file names or when a modern version of C++ can be used.
+ch06-068	[[1]]Putting it all Together
+ch06-069	The following program combines all of the elements above and asks the user for the input and output filenames. After testing for open failures, it will read three numbers from the input file and write the sum into the output file.
+ch06-070	[[1+]]File Handling 3 — example from the authors’ PreTeXt edition.[[1-]]
+ch06-071	Original browser exercise: [[1+]]File Handling 3[[1-]].
+ch06-072	[[1]]Summary
+ch06-073	File handling in C++ uses [[1]] similar to cout and cin in [[2]] library but is [[3]] for file stream.
+ch06-074	[[1]] creates an input stream object, in_stream, that can be used to input text from a file to C++.
+ch06-075	[[1]] creates an output stream object,out_steam, that can be used to write text from C++ to a file.
+ch06-076	End-of-File or [[1]] is a method for the instance variables of fstream, input and output stream objects, and can be used to carry out a task until a file has ended or do some task after a file has ended.
+ch06-077	[[1]]Check Yourself
+ch06-079	Which of the following are libraries for C++ input and output? (Choose all that are true.)
+ch06-080	fstream
+ch06-081	ifstream
+ch06-082	ofstream
+ch06-083	iostream
+ch06-086	Drag the corresponding library to what you would use it for.
+ch06-088	fstream
+ch06-089	iostream
+ch06-091	I want to write to the console
+ch06-092	I want to write to a file
+ch06-095	Fill in the blank with the value of [[1]] when the following code runs.
+ch06-097	[[1]]Glossary
+ch06-098	c-string
+ch06-099	An array of characters that ends with a terminating null character. i.e. [[1]].
+ch06-100	member function
+ch06-101	A function that’s associated with a certain type of object; this function is called a member function of that object.
+ch06-102	stream
+ch06-103	An abstraction that allows you to send or receive an unknown number of bytes in input or output. It is a metaphor for a stream of water.
+ch06-104	End-Of-File(EOF)
+ch06-105	A flag at the end of the file to let programs know when to stop.
+ch06-106	[[1]]Matching
+ch06-108	Match the words to thier corresponding definition.
+ch06-110	stream
+ch06-111	member function
+ch06-112	c-string
+ch06-113	End-Of-File
+ch06-115	A function that’s associated with a certain type of object.
+ch06-116	A flag that lets programs know when to stop.
+ch06-117	An abstraction that allows you to send or receive an unknown number of bytes in input or output.
+ch06-118	An array of characters that ends with a terminating null character.
+ch06-120	6. Input and Output
+ch06-123	[[1+]]A.[[1-]] Wrong! Even though it is required for editing files, using ofstream first will cause problems when it opens a file that has previous work saved on it.
+ch06-124	[[1+]]B.[[1-]] Wrong! ifstream is only used to read files, therefore it will never edit the contents of one.
+ch06-125	[[1+]]C.[[1-]] Correct!
+ch06-126	[[1+]]D.[[1-]] Wrong! ifstream is used to read files instead.
+ch06-130	[[1+]]A.[[1-]] Yes, EOFs are intended to prevent the program from overwriting a file.
+ch06-131	[[1+]]B.[[1-]] Not quite, the point of EOFs is to do the opposite.
+ch06-132	[[1+]]C.[[1-]] Yes, EOFs prevent overflow into temporary buffer.
+ch06-133	[[1+]]D.[[1-]] Yes, EOFs stop input file streams.
+ch06-137	[[1+]]A.[[1-]] Yes, fstream is library for handling file input and output.
+ch06-138	[[1+]]B.[[1-]] No, ifstream is an object type for handling input.
+ch06-139	[[1+]]C.[[1-]] No, ofstream is an object type for handling output.
+ch06-140	[[1+]]D.[[1-]] Yes, iostream is a library for handling console input and output.
+ch06-143	fstream
+ch06-144	I want to write to a file
+ch06-145	iostream
+ch06-146	I want to write to the console
+ch06-147	Which library is used for which task?
+ch06-150	That is the correct answer! Good job!
+ch06-153	stream
+ch06-154	An abstraction that allows you to send or receive an unknown number of bytes in input or output.
+ch06-155	member function
+ch06-156	A function that’s associated with a certain type of object.
+ch06-157	c-string
+ch06-158	An array of characters that ends with a terminating null character.
+ch06-159	End-Of-File
+ch06-160	A flag that lets programs know when to stop.
+ch06-161	Feedback shows incorrect matches.

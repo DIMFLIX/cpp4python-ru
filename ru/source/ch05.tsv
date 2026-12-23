@@ -1,0 +1,399 @@
+ch05-001	5. Collection Data Types
+ch05-003	Collection Data Types
+ch05-004	[[1]]Collections
+ch05-005	In addition to the numeric, Boolean, and character types, C++ also offers built-in collection types. A [[1+]]collection[[1-]] data type is a grouping of some number of other data items (possibly only zero or one) that have some shared significance or need to be operated upon together.
+ch05-006	Arrays, vectors, strings, sets, and hash tables are among these useful C++ collection types.
+ch05-007	[[1]]Arrays
+ch05-008	[[1+]]What is an Array?[[1-]] An array is a data structure consisting of an ordered collection of data elements, of identical type in which each element can be identified by an array index. More technically, an array data structure is an ordered arrangement of values located at equally spaced addresses in contiguous computer memory.
+ch05-009	NOTE: A C++ [[1+]]array[[1-]] is always stored in contiguous memory. C++ arrays can be allocated in two different ways:
+ch05-010	[[1+]]statically allocated[[1-]] in which the array size is fixed at compile-time and cannot change
+ch05-011	[[1+]]dynamically allocated[[1-]] in which pointers are used in the allocation process so the size can change at run-time
+ch05-012	In modern C++, the statically allocated array is typically used in situations when speed is essential or where hardware constraints exist, and a data structure called a vector is typically used when more flexibility is required.
+ch05-013	As a Python programmer, you might see the array as the ancestor of the Python list, and you might remember that Python lists are actually implemented via an underlying array consisting of references.
+ch05-014	C++ arrays are similar to Python lists except that because C++ stores variables directly, each element of a C++ array must be of identical data type. Like Python lists, the indices for arrays start counting with 0.
+ch05-015	The use of arrays permits us to utilize an ordered set of memory locations that we can then manipulate as a single entity, and that at the same time gives us direct access to each individual component.
+ch05-016	[[1+]]Why use an Array?[[1-]]
+ch05-017	C++ is a language often used for real-time or low-level processing where speed is essential and/or there is only a fixed amount of space available.
+ch05-018	The fact that array elements are stored in memory in contiguous memory locations making look-up via index very, very fast. In computing, a [[1+]]word[[1-]] is the unit of data used by a particular processor design, such as 32 or 64 bits. For example, an array of 100 integer variables, with indices 0 through 99, might be stored as 100 words at memory addresses 20000, 20004, 20008, … 20396. The element with index i would be located at the address 20000 + 4 × i.
+ch05-019	Statically allocated C++ arrays must be declared with both a type and a size at compile-time.
+ch05-020	It is also possible to initialize statically allocated arrays at compile time, in which case the number of items determines the array’s size.
+ch05-021	Note that an array with a single element is not the same type as the [[1+]]atomic[[1-]] type, so the following are not the same.
+ch05-022	[[1+]]Be Cautious with Arrays[[1-]]
+ch05-023	The speed and low-level control that arrays offer us as programmers is powerful… and dangerous. As a Python programmer, using a C++ array will help you better understand the trade-offs of the protections Python offers.
+ch05-024	Here are examples of iteration.
+ch05-026	[[1+]]C++ · Iterating an array in C++[[1-]]
+ch05-028	[[1+]]Python · Iterating a list in Python[[1-]]
+ch05-029	The protections Python offers, however, takes time and C++ is designed for speed. Python would never let you iterate beyond the end of a list. C++ will not only let you iterate beyond either end of an array, but it will let you change the values beyond either end of the array with sometimes catastrophic results.
+ch05-030	The phrase, “be careful what you wish for” is a great one to remember when programming in C++. Because C++ will generally try to do everything you ask for.
+ch05-032	[[1+]]C++ · Iterating an array in C++[[1-]]
+ch05-034	[[1+]]Python · Iterating a list in Python[[1-]]
+ch05-035	The speed of C++ comes at the cost of minimal to no error checking. Sometimes this can have perplexing results such as in the next example.
+ch05-036	You should use an array when you have a need for speed or you need to work with hardware constraints. Otherwise, you may want to consider using another collection data type, the [[1+]]vector[[1-]].
+ch05-038	[[1+]]C++ · Array write error in C++[[1-]]
+ch05-040	[[1+]]Python · Write error in Python[[1-]]
+ch05-042	In the above example, what happened to otherdata[ ] in C++?
+ch05-043	Nothing. Everything is fine.
+ch05-044	All data was automatically reinitialized.
+ch05-045	I have no idea. Please give me a hint.
+ch05-046	The first loop went out of bounds and wrote over the values in otherdata.
+ch05-047	none of the above
+ch05-050	What is the correct way to declare an array in C++?
+ch05-051	int myarray(5);
+ch05-052	myarray[5];
+ch05-053	int myarray[5];
+ch05-054	None of the above.
+ch05-056	[[1]]Vectors
+ch05-057	[[1+]]Vectors[[1-]] are much more similar to Python lists than arrays are. Vectors use a dynamically allocated array to store their elements, so they can change size, and they have other friendly features as well. Because they use a dynamically allocated array, they use contiguous storage locations which means that their elements can be accessed and traversed, and they can also be accessed randomly using indexes. However, vectors are dynamically sized, so their size can change automatically. A new element can be inserted into or deleted from any part of a vector, and automatic reallocation for other existing items in the vector will be applied. Unlike Python lists, vectors are homogeneous, so every element in the vector must be of the same type.
+ch05-058	Vectors are a class that is available through a library called the Standard Template Library (STL), and one uses a [[1]] notation to indicate the data type of the elements. In order to use vectors, One needs to include the vector library.
+ch05-059	[[1+]][[2+]]Common C++ Vector Operators[[2-]][[1-]]
+ch05-060	[[1+]]Vector Operation[[1-]]
+ch05-061	[[1+]]Use[[1-]]
+ch05-062	[[1+]]Explanation[[1-]]
+ch05-063	access value of element at index i
+ch05-064	assign value to element at index i
+ch05-065	Appends item to the far end of the vector
+ch05-066	Deletes last item (from far end) of the vector
+ch05-067	Inserts an item at index i
+ch05-068	Erases an element from index i
+ch05-069	Returns the actual size used by elements
+ch05-070	Returns the size of allocated storage capacity
+ch05-071	Request a change in capacity to amount
+ch05-072	A very common programming task is to grow a vector using the [[1]] method to append to the vector as we see in the next example. Because vectors can change size, vectors typically allocate some extra storage to accommodate for possible growth. Thus the vector typically has an actual [[2+]]capacity[[2-]] greater than the storage [[3+]]size[[3-]] strictly needed to contain its elements.
+ch05-073	[[1]]Iterating through Vectors
+ch05-074	When iterating vectors, you must first find the length of your container. You can simply call the [[1]] function. For arrays, the number of elements can be found by getting the size in memory of the array by using the [[2]] function, and then dividing it by the size of the first element of the array using the same [[3]] function. Because all elements in C++ arrays are the same type, they take the same amount of space and that can be used to find the number of elements the Array contains!
+ch05-076	An optional secondary version of the [[1]] loop has been commented out of the above code. You can try running this in your version of C++ to see if it works, but in some older versions of C++, such as C++98, it does not.
+ch05-077	The above loop assigns the variable [[1]] to be each successive value from 0 to numsSize.
+ch05-078	Then, the value at that index in the array is printed to the console.
+ch05-079	[[1]]Matching
+ch05-081	Match the Vector operations with their corresponding explination.
+ch05-083	push_back
+ch05-084	pop_back
+ch05-085	insert
+ch05-086	erase
+ch05-087	size
+ch05-088	capacity
+ch05-089	reserve
+ch05-091	Appends item to the end of the vector.
+ch05-092	Accesses value of an element.
+ch05-093	Deletes an element from the choosen index.
+ch05-094	Injects an item into the vector.
+ch05-095	Request a change in space to amount
+ch05-096	Deletes last item of the vector.
+ch05-097	Assigns value to an element.
+ch05-098	Returns the actual capacity used by elements.
+ch05-099	Returns the ammount of allocated storage space.
+ch05-102	[[1+]]C++ · Using a vector in C++[[1-]]
+ch05-104	[[1+]]Python · Using a Python list[[1-]]
+ch05-105	In the above example, the use of [[1]] was optional. However, it is a good idea to use it before growing a vector in this way because it will save time. Because vectors are stored in underlying arrays which require contiguous memory, every time the vector’s size gets too large for the capacity, the entire vector must be moved to a larger location in memory, and all that copying takes time. In a typical implementation, the capacity is doubled each time. as in the example that follows.
+ch05-106	[[1+]]C++ · With use of ``reserve``[[1-]]
+ch05-107	Remembering that C++ is designed for speed, not protection, we will likely not be surprised by the following:
+ch05-109	[[1+]]C++ · Vectors out of bounds[[1-]]
+ch05-111	[[1+]]Python · Python list out of bounds[[1-]]
+ch05-113	Which of the following is the biggest difference between a C++ array and a C++ vector?
+ch05-114	Vectors can change size.
+ch05-115	Vectors offer all of the features and protections of Python lists
+ch05-116	Vectors don’t use contiguous memory, so elements can be inserted.
+ch05-117	more than one of the above
+ch05-118	none of the above
+ch05-121	What good is the [[1]] method in a vector?
+ch05-122	Nothing. It is completely optional.
+ch05-123	Using it will save time if you know the maximum size needed.
+ch05-124	It is required so memory can be allocated.
+ch05-125	none of the above
+ch05-127	[[1]]Strings
+ch05-128	[[1+]]Strings[[1-]] are sequential collections of zero or more characters such as letters, numbers and other symbols. There are actually two types of strings in C++ . The [[2+]]C++ string[[2-]] or just [[3+]]string[[3-]] from the [[4]] library is the more modern type, and it is very similar to the Python string class. The old style [[5+]]C-string[[5-]] which is essentially an array of [[6]] type. The char type itself is actually distinct from both types of strings.
+ch05-129	In older versions of C++, you must use a [[1]] array to work with filenames. In modern C++ (from C++11 onward), however, you can use a C++ string for everything. Since C++ strings are so much nicer and similar to Python strings, I would not recommend using C-strings.
+ch05-131	What is the correct definition of c-strings?
+ch05-132	An array of characters that ends with a terminating null character. i.e. 0
+ch05-133	A sequential data structure consisting of zero or more characters
+ch05-134	A data structure consisting of an ordered collection of data elements of identical type in which each element can be identified by an array index.
+ch05-135	sequence container storing data of a single type that is stored in a dynamically allocated array which can change in size.
+ch05-137	Because strings are sequences, all of the typical sequence operations work as you would expect. In addition, the string library offers a huge number of methods, some of the most useful of which are shown in [[1+]][[2+]]Table 4[[2-]][[1-]].
+ch05-138	[[1+]][[2+]]Table 4: String Methods Provided in C++[[2-]][[1-]]
+ch05-139	[[1+]]Method Name[[1-]]
+ch05-140	[[1+]]Use[[1-]]
+ch05-141	[[1+]]Explanation[[1-]]
+ch05-142	access value of character at index i
+ch05-143	change value of character at index i
+ch05-144	concatenate strings
+ch05-145	Appends a string to the end of the string
+ch05-146	Appends a character to the end of the string
+ch05-147	Deletes the last character from the end of the string
+ch05-148	Inserts a string at a specific index
+ch05-149	Erases an element from one index to another
+ch05-150	Returns the index of the first occurrence of item
+ch05-151	Returns the size of the string
+ch05-152	[[1]]Matching
+ch05-154	Match the String operations with their corresponding explanation.
+ch05-156	push_back
+ch05-157	pop_back
+ch05-158	insert
+ch05-159	erase
+ch05-160	size
+ch05-161	append
+ch05-162	find
+ch05-164	Adjoins a string to the end of the string.
+ch05-165	Deletes an element from one index to another.
+ch05-166	Returns the index of the first occurrence of item.
+ch05-167	Connects strings.
+ch05-168	Assigns value to an element.
+ch05-169	Returns the capacity of the string.
+ch05-170	Removes the last character from the end of the string.
+ch05-171	Accesses value of an element.
+ch05-172	Injects a string at a specific index.
+ch05-173	Adjoins a character to the end of the string.
+ch05-176	[[1+]]C++ · Strings in C++[[1-]]
+ch05-178	[[1+]]Python · Python strings[[1-]]
+ch05-179	Check your understanding by completing the following question.
+ch05-181	Drag each data type to its’ corresponding C++ initialization syntax.
+ch05-183	char
+ch05-184	char array
+ch05-185	string
+ch05-187	{‘a’}
+ch05-188	‘a’
+ch05-189	“a”
+ch05-191	[[1]]Hash Tables
+ch05-192	If you have used a Python dictionary, then you have used a [[1+]]hash table[[1-]]. A [[2+]]hash table[[2-]] is a collection of associated pairs of items where each pair consists of a [[3+]]key[[3-]] and a [[4+]]value[[4-]]. Hash tables are often called the more general term [[5+]]map[[5-]] because the associated hash function “maps” the key to the value. Nevertheless, it is better to use the more precise term, [[6+]]hash table[[6-]] because other kinds of maps are sometimes implemented with a different underlying data structure.
+ch05-193	Each hash table has a [[1+]]hash function[[1-]] which given the key as input to the hash function returns the location of the associated value as the output. This makes look up fast.
+ch05-194	In Python, the dictionary data type represents the implementation of the hash table. In C++, the [[1+]]unordered_map[[1-]] implements the hash table, and the [[2]] library must be included as follows:
+ch05-195	The syntax for hash table access is much like we might expect except that instead of using the index of the item for look-up, we use the key. In both Python and C++, hash tables can be initialized with key-value pairs and key-value pairs can also be added later as we see in the following example. In C++, the keyword [[1]] is used for the key, and [[2]] is used for the associated value.
+ch05-197	[[1+]]C++ · Using a Hash Table C++[[1-]]
+ch05-199	[[1+]]Python · Using a Dictionary[[1-]]
+ch05-200	It is important to note that hash tables are organized by the location given by the hash function rather than being in any particular order with respect to the keys. This makes look-up extremely fast. Hence, although it is possible to iterate through a hash table in both C++ and Python, it is an odd thing to do because the data is not typically stored sequentially. Iterators of an [[1]] are implemented using pointers to point to elements of the value type as we see in the following example.
+ch05-202	[[1+]]C++ · Iterating a Hash Table C++[[1-]]
+ch05-204	[[1+]]Python · Iterating a Dictionary[[1-]]
+ch05-205	Hash Tables have both methods and operators. [[1+]][[2+]]Table 7[[2-]][[1-]] describes them, and the session shows them in action.
+ch05-206	[[1+]][[2+]]Table 7: Important Hash Table Operators Provided in C++[[2-]][[1-]]
+ch05-207	[[1+]]Operator[[1-]]
+ch05-208	[[1+]]Use[[1-]]
+ch05-209	[[1+]]Explanation[[1-]]
+ch05-210	Returns the value associated with [[1]], otherwise throws error
+ch05-211	Returns [[1]] if key is in [[2]], [[3]] otherwise
+ch05-212	Removes the entry from [[1]]
+ch05-213	An iterator to the first element in [[1]]
+ch05-214	An iterator pointing to past-the-end element of [[1]]
+ch05-215	[[1]]Matching
+ch05-217	Match the Hash Table operations with their corresponding explination.
+ch05-219	erase
+ch05-220	count
+ch05-221	begin
+ch05-222	end
+ch05-224	Deletes the entry from the hash table.
+ch05-225	An iterator to the first element in the hash table.
+ch05-226	An iterator pointing to past-the-end element of the hash table.
+ch05-227	Returns the value associated with the key, otherwise throws error.
+ch05-228	Returns true if key is in the hash table, and false otherwise.
+ch05-230	[[1]]Unordered Sets
+ch05-231	An [[1+]]unordered_set[[1-]] is an unordered collection of zero or more unique C++ data values of a particular type. To use unordered_sets, you import [[2]] from the Standard template library with [[3]].
+ch05-232	Unordered_sets allow for fast retrieval of individual elements based on their value. In an unordered_set, the value of an element is at the same time its key, that identifies it uniquely. [[1]] are [[2+]]immutable[[2-]], therefore, the elements in an [[3]] cannot be modified once in the container - However, they can be inserted and removed.
+ch05-233	Unordered sets do not allow duplicates and are initialized using comma-delimited values enclosed in curly braces. The collection can be assigned to a variable as shown below.
+ch05-234	Unordered sets support a number of methods that should be familiar to those who have worked with sets in a mathematics setting. [[1+]][[2+]]Table 6[[2-]][[1-]] provides a summary. Examples of their use follow.
+ch05-235	[[1+]][[2+]]Table 6: Methods Provided by Sets in C++[[2-]][[1-]]
+ch05-236	[[1+]]Method Name[[1-]]
+ch05-237	[[1+]]Use[[1-]]
+ch05-238	[[1+]]Explanation[[1-]]
+ch05-239	Returns a new set with all elements from both sets
+ch05-240	Returns a new set with only those elements common to both sets
+ch05-241	Returns a new set with all items from first set not in second
+ch05-242	Adds item to the set
+ch05-243	Removes item from the set
+ch05-244	Removes all elements from the set
+ch05-245	Find item in the set
+ch05-246	The code below is an example of a program that can detect if a specific char is in an unordered set.
+ch05-248	the [[1]] method used for a conditional in [[2]] compares each item in the set with the given parameter until there is a match. the [[3]] section means that if [[4]] cannot find the [[5]] before reaching the end of the set, then [[6]] is not contained in the set.
+ch05-249	[[1]]Matching
+ch05-251	Match the Unordered Sets operations with their corresponding explination.
+ch05-253	union
+ch05-254	intersection
+ch05-255	difference
+ch05-256	add
+ch05-257	remove
+ch05-258	clear
+ch05-260	Returns a new set with only those elements common to both sets.
+ch05-261	Adds item to the set.
+ch05-262	erases item from the set.
+ch05-263	Removes all elements from the set.
+ch05-264	Returns a new set with all elements from both sets.
+ch05-265	Returns a new set with all items from first set not in second.
+ch05-267	[[1]]Summary
+ch05-268	A statically allocated C++ array is an ordered collection of one or more C++ data values of identical type stored in contiguous memory.
+ch05-269	A vector is a dynamically allocated array with many useful methods. It is more similar to the Python list than the array.
+ch05-270	C++ strings are a sequential collection of zero or more characters. They are very similar to Python strings.
+ch05-271	A hash table is used to store keys-value pairs. It applies a related hash function to the key in order to compute the location of the associated value. Look-up is typically very fast.
+ch05-272	A set is an unordered collection of unique values.
+ch05-273	[[1]]Check Yourself
+ch05-275	Which C++ structure is the best choice for a group of ordered data of a fixed length?
+ch05-276	array
+ch05-277	hash table
+ch05-278	string
+ch05-279	vector
+ch05-280	more than one of the above
+ch05-283	Drag each data type to its’ corresponding C++ initialization syntax.
+ch05-285	Array
+ch05-286	Set
+ch05-287	String
+ch05-288	Hash Table
+ch05-290	{“What”, “am”, “I”}
+ch05-291	{“What”, “am”, “I”, “am”}
+ch05-292	“What am I”
+ch05-293	{​{“What”, “am I”}​}
+ch05-295	[[1]]Glossary
+ch05-296	array
+ch05-297	a data structure consisting of an ordered collection of data elements of identical type in which each element can be identified by an array index.
+ch05-298	collection
+ch05-299	a grouping of a number of data items (possibly only zero or one) that have some shared significance or need to be operated upon together.
+ch05-300	hash table
+ch05-301	a collection consisting of key-value pairs with an associated hash function that maps the key to the associated value.
+ch05-302	const (immutable)
+ch05-303	unable to be modified.
+ch05-304	non-const (mutable)
+ch05-305	the ability of an object to be modified.
+ch05-306	set
+ch05-307	An unordered data structure consisting of unique, immutable data values.
+ch05-308	string
+ch05-309	A sequential data structure consisting of zero or more characters.
+ch05-310	vector
+ch05-311	sequence container storing data of a single type that is stored in a dynamically allocated array which can change in size.
+ch05-312	word
+ch05-313	unit of data used by a particular processor design.
+ch05-314	[[1]]Matching
+ch05-316	Match the words to thier corresponding definition.
+ch05-318	array
+ch05-319	collection
+ch05-320	vector
+ch05-321	hash table
+ch05-322	set
+ch05-323	string
+ch05-324	word
+ch05-325	mutability
+ch05-326	immutable
+ch05-328	sequence container storing data of a single type that is stored in a dynamically allocated array which can change in size.
+ch05-329	a data structure consisting of an ordered collection of data elements of identical type in which each element can be identified by an index.
+ch05-330	a collection consisting of key-value pairs with an associated function that maps the key to the associated value.
+ch05-331	An unordered data structure consisting of unique, immutable data values.
+ch05-332	a grouping of a number of data items that have some shared significance or need to be operated upon together.
+ch05-333	able to be modified.
+ch05-334	A sequential data structure consisting of zero or more characters.
+ch05-335	unable to be modified.
+ch05-336	unit of data used by a particular processor design.
+ch05-338	5. Collection Data Types
+ch05-341	[[1+]]A.[[1-]] Actually, there is a problem. Look carefully.
+ch05-342	[[1+]]B.[[1-]] No. C++ just does what you tell it to do.
+ch05-343	[[1+]]C.[[1-]] Try again. One of these is indeed correct. Look at the memory addresses.
+ch05-344	[[1+]]D.[[1-]] Right!
+ch05-345	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch05-349	[[1+]]A.[[1-]] Check the characters at the end of the array! Right now that is a function!
+ch05-350	[[1+]]B.[[1-]] You are forgetting something important!
+ch05-351	[[1+]]C.[[1-]] Good work!
+ch05-352	[[1+]]D.[[1-]] Check the characters at the end of the array!
+ch05-355	Accesses value of an element.
+ch05-356	Assigns value to an element.
+ch05-357	push_back
+ch05-358	Appends item to the end of the vector.
+ch05-359	pop_back
+ch05-360	Deletes last item of the vector.
+ch05-361	insert
+ch05-362	Injects an item into the vector.
+ch05-363	erase
+ch05-364	Deletes an element from the choosen index.
+ch05-365	size
+ch05-366	Returns the actual capacity used by elements.
+ch05-367	capacity
+ch05-368	Returns the ammount of allocated storage space.
+ch05-369	reserve
+ch05-370	Request a change in space to amount
+ch05-371	Feedback shows incorrect matches.
+ch05-375	[[1+]]A.[[1-]] Right! Good job!
+ch05-376	[[1+]]B.[[1-]] Not all of the protections of lists are offered by vectors; one can still iterate off of either end.
+ch05-377	[[1+]]C.[[1-]] No. Although elements can be inserted in vectors, they do require contiguous memory.
+ch05-378	[[1+]]D.[[1-]] No. Only one of the above is correct.
+ch05-379	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch05-383	[[1+]]A.[[1-]] It is optional but it does serve a purpose. Try again.
+ch05-384	[[1+]]B.[[1-]] Right!
+ch05-385	[[1+]]C.[[1-]] It is not required.
+ch05-386	[[1+]]D.[[1-]] One of the above is indeed correct.
+ch05-390	[[1+]]A.[[1-]] Correct! a c-string is different from a string
+ch05-391	[[1+]]B.[[1-]] Close, but that is the definition of a string, not a c-string
+ch05-392	[[1+]]C.[[1-]] Sorry, thats not a string or a c-string
+ch05-393	[[1+]]D.[[1-]] No, that’s a vector
+ch05-396	Accesses value of an element.
+ch05-397	Assigns value to an element.
+ch05-398	push_back
+ch05-399	Adjoins a character to the end of the string.
+ch05-400	pop_back
+ch05-401	Removes the last character from the end of the string.
+ch05-402	insert
+ch05-403	Injects a string at a specific index.
+ch05-404	erase
+ch05-405	Deletes an element from one index to another.
+ch05-406	size
+ch05-407	Returns the capacity of the string.
+ch05-408	Connects strings.
+ch05-409	append
+ch05-410	Adjoins a string to the end of the string.
+ch05-411	find
+ch05-412	Returns the index of the first occurrence of item.
+ch05-413	Feedback shows incorrect matches.
+ch05-416	char
+ch05-417	‘a’
+ch05-418	char array
+ch05-419	{‘a’}
+ch05-420	string
+ch05-421	“a”
+ch05-422	Feedback shows incorrect matches.
+ch05-425	Returns the value associated with the key, otherwise throws error.
+ch05-426	erase
+ch05-427	Deletes the entry from the hash table.
+ch05-428	count
+ch05-429	Returns true if key is in the hash table, and false otherwise.
+ch05-430	begin
+ch05-431	An iterator to the first element in the hash table.
+ch05-432	end
+ch05-433	An iterator pointing to past-the-end element of the hash table.
+ch05-434	Feedback shows incorrect matches.
+ch05-437	union
+ch05-438	Returns a new set with all elements from both sets.
+ch05-439	intersection
+ch05-440	Returns a new set with only those elements common to both sets.
+ch05-441	difference
+ch05-442	Returns a new set with all items from first set not in second.
+ch05-443	add
+ch05-444	Adds item to the set.
+ch05-445	remove
+ch05-446	erases item from the set.
+ch05-447	clear
+ch05-448	Removes all elements from the set.
+ch05-449	Feedback shows incorrect matches.
+ch05-453	[[1+]]A.[[1-]] Correct!
+ch05-454	[[1+]]B.[[1-]] No. hash tables are not ordered.
+ch05-455	[[1+]]C.[[1-]] A string would only work for character data. Try again.
+ch05-456	[[1+]]D.[[1-]] There is a better choice given that the group is fixed length
+ch05-457	[[1+]]E.[[1-]] Only of the above is best.
+ch05-460	Array
+ch05-461	{“What”, “am”, “I”, “am”}
+ch05-462	Set
+ch05-463	{“What”, “am”, “I”}
+ch05-464	String
+ch05-465	“What am I”
+ch05-466	Hash Table
+ch05-467	{​{“What”, “am I”}​}
+ch05-468	Feedback shows incorrect matches.
+ch05-471	array
+ch05-472	a data structure consisting of an ordered collection of data elements of identical type in which each element can be identified by an index.
+ch05-473	collection
+ch05-474	a grouping of a number of data items that have some shared significance or need to be operated upon together.
+ch05-475	vector
+ch05-476	sequence container storing data of a single type that is stored in a dynamically allocated array which can change in size.
+ch05-477	hash table
+ch05-478	a collection consisting of key-value pairs with an associated function that maps the key to the associated value.
+ch05-479	set
+ch05-480	An unordered data structure consisting of unique, immutable data values.
+ch05-481	string
+ch05-482	A sequential data structure consisting of zero or more characters.
+ch05-483	word
+ch05-484	unit of data used by a particular processor design.
+ch05-485	mutability
+ch05-486	able to be modified.
+ch05-487	immutable
+ch05-488	unable to be modified.
+ch05-489	Feedback shows incorrect matches.

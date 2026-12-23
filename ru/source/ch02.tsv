@@ -1,0 +1,203 @@
+ch02-001	2. Atomic C++ Data Types
+ch02-003	Atomic C++ Data Types
+ch02-004	[[1]]Using Data in C++
+ch02-005	C++ requires the users specify the specific data type of each variable before it is used. The primary C++ built-in atomic data types are: integer ([[1]]), floating point ([[2]]), double precision floating point ([[3]]), Boolean ([[4]]), and character ([[5]]). There is also a special type which holds a memory location called [[6]]. C++ also has collection or compound data types, which will be discussed in a future chapter.
+ch02-006	[[1]]Numeric Data
+ch02-007	Numeric C++ data types include [[1]] for integer, [[2]] for floating point, [[3]] for double precision floating point.
+ch02-008	The standard arithmetic operations, +, -, *, and / are used with optional parentheses to force the order of operations away from normal operator precedence.
+ch02-009	In Python we can use [[1]] to get integer division. In C++, we declare all data types. When two integers are divided in C++, the integer portion of the quotient is returned and the fractional portion is removed. i.e. When two integers are divided, integer division is used. To get the whole quotient, declaring one of the numbers as a float will convert the entire result into floating point.
+ch02-010	Exponentiation in C++ is done using [[1]] from the [[2]] library and the remainder (modulo) operator is done with [[3]].
+ch02-011	Run the following code to see that you understand each result.
+ch02-013	[[1+]]C++ · Basic Arithmetic Operators C++[[1-]]
+ch02-015	[[1+]]Python · Basic Arithmetic Operators Python[[1-]]
+ch02-016	When declaring numeric variables in C++, modifiers like [[1]], [[2]], and [[3]] can optionally be used to help to ensure space is used as efficiently as possible.
+ch02-018	what is the result of dividing [[1]] in C++?
+ch02-019	A run-time error will occur.
+ch02-020	none of the above
+ch02-023	How do I raise 4 to 5th power in C++?
+ch02-025	[[1]]Boolean Data
+ch02-026	Boolean data types are named after George Boole who was an English mathematician, so the word “Boolean” should be capitalized. However, the Boolean data type, in C++ uses the keyword [[1]] which is not capitalized. The possible state values for a C++ Boolean are lower case [[2]] and [[3]]. Be sure to note the difference in capitalization from Python. In Python, these same truth values are capitalized, while in C++, they are lower case.
+ch02-027	C++ uses the standard Boolean operators, but they are represented differently than in Python: “and” is given by [[1]] , “or” is given by [[2]] , and “not” is given by [[3]]. Note that the internally stored values representing [[4]] and [[5]] are actually [[6]] and [[7]] respectively. Hence, we see this in output as well.
+ch02-029	[[1+]]C++ · Logical Operators C++[[1-]]
+ch02-031	[[1+]]Python · Logical Operators Python[[1-]]
+ch02-032	Boolean data objects are also used as results for comparison operators such as equality (==) and greater than ([[1]]). In addition, relational operators and logical operators can be combined together to form complex logical questions. [[2+]][[3+]]Table 1[[3-]][[2-]] shows the relational and logical operators with examples shown in the session that follows.
+ch02-033	[[1+]][[2+]]Table 1: C++ Relational and Logical Operators[[2-]][[1-]]
+ch02-034	[[1+]]Operation Name[[1-]]
+ch02-035	[[1+]]Operator[[1-]]
+ch02-036	[[1+]]Explanation[[1-]]
+ch02-037	less than
+ch02-038	Less than operator
+ch02-039	greater than
+ch02-040	Greater than operator
+ch02-041	less than or equal
+ch02-042	Less than or equal to operator
+ch02-043	greater than or equal
+ch02-044	Greater than or equal to operator
+ch02-045	equal
+ch02-046	Equality operator
+ch02-047	not equal
+ch02-048	Not equal operator
+ch02-049	logical and
+ch02-050	Both operands true for result to be true
+ch02-051	logical or
+ch02-052	One or the other operand is true for the result to be true
+ch02-053	logical not
+ch02-054	Negates the truth value, false becomes true, true becomes false
+ch02-056	[[1+]]C++ · Basic Relational and Logical Operators C++[[1-]]
+ch02-058	[[1+]]Python · Basic Relational and Logical Operators Python[[1-]]
+ch02-059	When a C++ variable is declared, space in memory is set aside to hold this type of value. A C++ variable can optionally be initialized in the declaration by using a combination of a declaration and an assignment statement.
+ch02-060	Consider the following session:
+ch02-062	The declaration [[1]] creates a variable called [[2]] and initializes it to hold the data value of [[3]]. As in Python, the right-hand side of each assignment statement is evaluated and the resulting data value is “assigned” to the variable named on the left-hand side. Here the type of the variable is integer. Because Python is dynamically typed, if the type of the data changes in the program, so does the type of the variable. However, in C++, the data type cannot change. This is a characteristic of C++’s static typing. A variable can hold ever only one type of data. Pitfall: C++ will often simply try to do the assignment you requested without complaining. Note what happened in the code above in the final output.
+ch02-064	Why did theBool output a value of 1 after being set to 4?
+ch02-065	Setting theBool to anything other than true or false is ignored.
+ch02-066	Setting theBool to anything > 0 will be true and false otherwise.
+ch02-067	false == 0 and true = !false i.e. anything that is not zero and can be converted to a Boolean is not false, thus it must be true.
+ch02-068	None of the above.
+ch02-070	[[1]]Character Data
+ch02-071	In Python strings can be created with single or double quotes. In C++ single quotes are used for the character ([[1]]) data type, and double quotes are used for the string data type.
+ch02-072	Consider the following code.
+ch02-074	[[1+]]Python · Python strings[[1-]]
+ch02-076	[[1+]]C++ · Considering characters and strings[[1-]]
+ch02-077	Try the following question.
+ch02-079	If I want to create a string in C++, what set of symbols may be used?
+ch02-080	‘ ‘ or “ “ may be used
+ch02-081	It depends upon the implementation.
+ch02-082	none of the above
+ch02-084	[[1]]Pointers
+ch02-085	A C++ [[1+]]pointer[[1-]] is a variable that stores a memory address and can be used to indirectly access data stored at that memory location.
+ch02-086	We know that variables in a computer program are used to label data with a descriptive identifier so that the data can be accessed and used by that computer program.
+ch02-087	Let’s look at some examples of storing an integer in Python and C++.
+ch02-088	In Python every single thing is stored as an object. Hence, a Python variable is actually a reference to an object that is stored in memory. Hence, each Python variable requires two memory locations: one to store the reference, and the other to store the variable value itself in an object.
+ch02-089	In C++ the value of each variable is stored directly in memory without the need for either a reference or an object. This makes access faster, but it is one of the reasons we need to declare each variable because different types take differing amounts of space in memory!
+ch02-090	The following code declares a variable called [[1+]]varN[[1-]] that has in it a value of 100:
+ch02-091	"arrow from varN to box containing 100 object"
+ch02-092	[[1+]]Figure 2.1: Python reference[[1-]]
+ch02-093	In C++ the results of running this code will look like the diagram below:
+ch02-094	"Location named varN containing value of 100"
+ch02-095	[[1+]]Figure 2.2: C++ variable[[1-]]
+ch02-096	In each case, when we want to output the value to the console, we use the variable name to do so.
+ch02-097	But, we can also identify the memory location of the variable by its address. In both Python and C++, this address may change each time the program is run. In C++, the address will always look odd because it will be the actual memory address written in a hexadecimal code which is a base 16 code like 0x7ffd93f25244. In Python it is implementation dependent, it is sometimes a hexadecimal code and sometimes just a count or another way to reference the address.
+ch02-098	In Python we use [[1]] to reference the address, while in C++ we use the [[2+]]address-of operator[[2-]], [[3]].
+ch02-100	[[1+]]C++ · Memory addresses in C++[[1-]]
+ch02-102	[[1+]]Python · Memory identifier in Python[[1-]]
+ch02-103	In both Python and C++, variables are stored in memory locations which are dependent upon the run itself. If you repeatedly run the above code in either C++ or Python, you may see the location change.
+ch02-104	As suggested above, in Python, it is impossible to store a variable directly. Instead, we must use a variable name and a reference to the data object. (Hence the arrow in the image.) In C++, variables store values directly, because they are faster to reference.
+ch02-105	References are slower, but they are sometimes useful. If in C++, we want to create a analogous reference to a memory location, we must use a special data type called a [[1+]]pointer[[1-]].
+ch02-106	[[1]]Pointer Syntax
+ch02-107	When declaring a pointer in C++ that will “point” to the memory address of some data type, you will use the same rules of declaring variables and data types. The key difference is that there must be an asterisk (*) between the data type and the identifier.
+ch02-108	White space in C++ generally does not matter, so the following pointer declarations are identical:
+ch02-109	However, the first declaration is preferable because it is clearer to the programmer that the variable is in fact a pointer because the asterisk is closer to the variable name.
+ch02-110	[[1]]The address-of operator, [[2]]
+ch02-111	Now that we know how to declare pointers, how do we give them the address of where the value is going to be stored? One way to do this is to have a pointer refer to another variable by using the address-of operator, which is denoted by the ampersand symbol, [[1]]. The address-of operator [[2]] does exactly what it indicates, namely it returns the address.
+ch02-112	The syntax is shown below, where varN stores the value, and ptrN stores the address of where varN is located:
+ch02-113	Keep in mind that when declaring a C++ pointer, the pointer needs to reference the same type as the variable or constant to which it points.
+ch02-114	Expanding on the example above where varN has the value of 9.
+ch02-115	The results of running this C++ code will look like the diagram below.
+ch02-116	Figure 2.3: View into memory with pointers
+ch02-117	[[1+]]Figure 2.3: View into memory with pointers[[1-]]
+ch02-118	[[1]]Accessing Values from Pointers
+ch02-119	Once you have a C++ pointer, you use the asterisk before the pointer variable, to [[1+]]dereference[[1-]] the pointer, which means go to the location pointed at by the 3.
+ch02-120	Let’s extend the example above to output the value of a variable and its address in memory:
+ch02-123	If the lines (varN = 50;) and (cout << *ptrN << endl;) were inserted into line 7-8, what would it cout?
+ch02-124	varPntr: 9
+ch02-125	varPntr: 50
+ch02-126	varPntr: 150
+ch02-127	0x7ffeb9ce053c
+ch02-128	none of the above
+ch02-130	Compiling and running the above code will have the program output the value in varN, what is in ptrN (the memory address of varN), and what value is located at that memory location.
+ch02-131	The second output sentence is the address of varN, which would most likely be different if you run the program on your machine.
+ch02-132	WARNING: What happens if you forget the ampersand when assigning a value to a pointer and have the following instructions instead?
+ch02-134	[[1+]]This is BAD, BAD, BAD![[1-]]
+ch02-135	Figure 2.4: dangling pointer reference
+ch02-136	[[1+]]Figure 2.4: dangling pointer reference[[1-]]
+ch02-137	If your compiler does not catch that error (the one for this class may), the first [[1]] instruction outputs
+ch02-138	which is expected because you changed where ptrN is pointing to and NOT the contents of where it is pointing.
+ch02-139	The second [[1]] instruction is a disaster because (1) You don’t know what is stored in location 100 in memory, and (2) that location is outside of your segment (area in memory reserved for your program), so the operating system will jump in with a message about a “segmentation fault”. Although such an error message looks bad, a “seg fault” is in fact a helpful error because unlike the elusive logical errors, the reason is fairly localized.
+ch02-140	[[1]]The null pointer
+ch02-141	Like [[1]] in Python, the null pointer ([[2]]) in C++ points to nothing. Older editions of C++ also used [[3]] (all caps) or 0, but we will use the keyword [[4]] because the compiler can do better error handling with the keyword. The null pointer is often used in conditions and/or in logical operations.
+ch02-142	The following example demonstrates how the null pointer works. The variable ptrx initially has the address of x when it is declared. On the first iteration of the loop, it is assigned the value of [[1]], which evaluates to a false value; thereby ending the loop:
+ch02-144	Helpful Tip: The null pointer becomes very useful when you must test the state of a pointer, such as whether the assignment to an address is valid or not.
+ch02-145	[[1]]Summary
+ch02-146	All variables must be declared before use in C++.
+ch02-147	C++ has typical built-in numeric types: [[1]] is for integers and [[2]] and [[3]] are used for floating point depending on the number of digits desired.
+ch02-148	C++ has the Boolean type [[1]] that holds [[2]] or [[3]].
+ch02-149	The character data type [[1]] holds a single character which is encased in single quotes.
+ch02-150	Pointers are a type of variable that stores a memory address. To declare a pointer, an [[1]] is used before the variable name that is supposed to store the location.
+ch02-151	[[1]]Check Yourself
+ch02-153	If I want to use the [[1]] type in C++, what set of symbols must be used?
+ch02-154	‘ ‘ or “ “ may be used
+ch02-155	It depends upon the implementation.
+ch02-156	none of the above
+ch02-159	A/an [[1]] is used to store a memory address in C++?
+ch02-162	How may one reference a variable’s memory address in C++?
+ch02-163	using [[1]]
+ch02-164	using [[1]]
+ch02-165	using [[1]]
+ch02-166	It depends upon the implementation.
+ch02-167	none of the above
+ch02-169	[[1]]Glossary
+ch02-170	address-of
+ch02-171	the address-of operator ([[1]]) is used to access the address of a C++ variable.
+ch02-172	atomic data type
+ch02-173	basic data type that cannot be broken down into any simpler data elements.
+ch02-174	keyword for Boolean data type.
+ch02-175	keyword for character data type that stores a single character.
+ch02-176	dereference
+ch02-177	follow a pointer to its referenced memory location and read the data there.
+ch02-178	keyword for floating point data type.
+ch02-179	keyword for double-precision floating point data type.
+ch02-180	keyword for integer data type.
+ch02-181	[[1]]Matching
+ch02-183	Drag each glossary term to its’ corresponding definition. (Note: none of the data types are in this matching, but they are in the glossary)
+ch02-185	address-of
+ch02-186	atomic data type
+ch02-187	dereference
+ch02-188	pointer
+ch02-190	Variables that store and manipulate memory addresses.
+ch02-191	Data type that cannot be broken down into any simpler data elements.
+ch02-192	Reads data in a pointers memory location.
+ch02-193	(&) is used to access the memory address of a C++ variable.
+ch02-195	2. Atomic C++ Data Types
+ch02-198	[[1+]]A.[[1-]] Right! This is like [[2]] in Python.
+ch02-199	[[1+]]B.[[1-]] No. Integer division is used. Try again.
+ch02-200	[[1+]]C.[[1-]] No. Integer division is used. Try again.
+ch02-201	[[1+]]D.[[1-]] No, C++ generally will try to do as you ask.
+ch02-202	[[1+]]E.[[1-]] One of the above is correct.
+ch02-206	[[1+]]A.[[1-]] No, [[2]] is used in Python, not C++.
+ch02-207	[[1+]]B.[[1-]] No, [[2]] is used in Python, not C++, and the operators are reversed.
+ch02-208	[[1+]]C.[[1-]] No. The [[2]] is a valid operator in C++, but it does something else.
+ch02-209	[[1+]]D.[[1-]] You got it! Remember the cmath library will need to be included for pow() to work.
+ch02-213	[[1+]]A.[[1-]] No. Try changing the code and setting theBool to 0.
+ch02-214	[[1+]]B.[[1-]] No. Try changing the code and setting theBool to -4.
+ch02-215	[[1+]]C.[[1-]] Correct!
+ch02-216	[[1+]]D.[[1-]] Try again. One of the above is correct. You might try changing the code and rerunning.
+ch02-220	[[1+]]A.[[1-]] No, single quotes are only used for single characters.
+ch02-221	[[1+]]B.[[1-]] Good job reading!
+ch02-222	[[1+]]C.[[1-]] No. Only one set of symbols may be used.
+ch02-223	[[1+]]D.[[1-]] No. The implementation is consistent.
+ch02-224	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch02-228	[[1+]]A.[[1-]] Not quite, the variable varN no longer equals 100 past line 7!
+ch02-229	[[1+]]B.[[1-]] Right!
+ch02-230	[[1+]]C.[[1-]] No, the values do not add together!
+ch02-231	[[1+]]D.[[1-]] We are dereferencing the pointer, so you would not get the address of varN. Try again!
+ch02-232	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch02-236	[[1+]]A.[[1-]] Right!
+ch02-237	[[1+]]B.[[1-]] No. Double quotes are only used for strings.
+ch02-238	[[1+]]C.[[1-]] No. Only one set of symbols may be used.
+ch02-239	[[1+]]D.[[1-]] No. The implementation is consistent.
+ch02-240	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch02-243	Right!
+ch02-247	[[1+]]A.[[1-]] Right! [[2]] is the “address-of” operator, used to reference an address.
+ch02-248	[[1+]]B.[[1-]] No. [[2]] defines a pointer to an integer, and [[3]] would dereference that pointer, i.e. retrieve the data that p points to.
+ch02-249	[[1+]]C.[[1-]] No. This is used in Python.
+ch02-250	[[1+]]D.[[1-]] No. Try again.
+ch02-251	[[1+]]E.[[1-]] One of the above is indeed correct.
+ch02-254	address-of
+ch02-255	(&) is used to access the memory address of a C++ variable.
+ch02-256	atomic data type
+ch02-257	Data type that cannot be broken down into any simpler data elements.
+ch02-258	dereference
+ch02-259	Reads data in a pointers memory location.
+ch02-260	pointer
+ch02-261	Variables that store and manipulate memory addresses.
+ch02-262	Feedback shows incorrect matches.

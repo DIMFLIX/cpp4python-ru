@@ -1,0 +1,53 @@
+ch07-001	7. Exception Handling
+ch07-003	Exception Handling
+ch07-004	[[1]]Exception Handling
+ch07-005	There are two types of errors that typically occur when writing programs. The first, known as a [[1+]]syntax error[[1-]], simply means that the programmer has made a mistake in the structure of a statement or expression. For example, it is incorrect to write a statement in one line and forget the semicolon.
+ch07-006	In this case, the C++ compiler has found that it cannot complete the processing of this instruction since it does not conform to the rules of the language. Syntax errors are usually more frequent when you are first learning a language.
+ch07-007	The other type of error, known as a [[1+]]logic error[[1-]], denotes a situation where the program executes but gives the wrong result. This can be due to an error in the underlying algorithm or an error in your translation of that algorithm. In some cases, logic errors lead to very bad situations such as trying to divide by zero or trying to access an item in a list where the index of the item is outside the bounds of the list. In this case, the logic error leads to a [[2+]]runtime error[[2-]] that causes the program to terminate. These types of runtime errors are typically called [[3+]]exceptions[[3-]].
+ch07-008	Most of the time, beginning programmers simply think of exceptions as fatal runtime errors that cause the end of execution. However, most programming languages provide a way to deal with these errors that will allow the programmer to have some type of intervention if they so choose. In addition, programmers can create their own exceptions if they detect a situation in the program execution that warrants it.
+ch07-009	When an exception occurs, we say that it has been “thrown.” You can “catch” the exception that has been raised by using a [[1]] statement. For example, consider the following session that asks the user for an integer and then uses the division operator. If the user enters a second number that is not 0, then the print will show the result of division. However, if the user enters 0, then C++ will throw an error and return a value other than 0.
+ch07-010	We can handle this exception by creating a divide function that can [[1]] an error. A corresponding [[2]] and [[3]] block can “catch” the exception and prints a message back to the user in the event that an exception occurs. For example, try changing the values assigned to firstNum and secondNum in the code below:
+ch07-011	[[1+]]C++ · Error Handling for Division[[1-]]
+ch07-012	This will catch the fact that an exception is raised by [[1]] and will instead print the error back to the user. This means that the program will not terminate but instead will continue on to the next statements.
+ch07-013	It is also possible for a programmer to use nested try and except statements, along with different thrown errors to manage what happens in their code. The program will continue running after the error is caught, but we can stop this by returning a value other than 0 in our main function. This is known as an [[1]].
+ch07-014	The code below should be run inside of a folder, and can be used to open files. Ideally one of the files should be called “file.txt”. The program will prompt the user for a filename and can catch if that file does not exist or the default “file.txt” does not exist. This is another useful application for Error handling.
+ch07-015	There are many kinds of default exceptions that can be used in the C++ standard library. See the C++ official documentation for a list of all the available exception types and for how to create your own exception type.
+ch07-016	[[1]]Summary
+ch07-017	There are two types of errors that occur while writing programs: syntax errors and logic errors
+ch07-018	A syntax error is an error that occurs due to typing error or wrong statement that is not allowed in a language. This can be easily caught as the program does not run until this is fixed.
+ch07-019	Logic errors are errors happen not due to error in how the code is written, but because the code is producing an unintended or unexpected value such as a division by 0 leading to an undefined value.
+ch07-020	logic errors can be caught by using [[1]] and [[2]] which can help pinpoint what is causing the error and avoid confusion about the problem.
+ch07-021	[[1]]Check Yourself
+ch07-023	Identify the syntax error.
+ch07-026	Identify the logic error.
+ch07-028	[[1]]Glossary
+ch07-029	exception
+ch07-030	a response to an unusual circumstance while a program is running
+ch07-031	logic error
+ch07-032	an error in which the program/code functions, but performs incorrectly
+ch07-033	runtime error
+ch07-034	an error that occurs when a program runs
+ch07-035	syntax error
+ch07-036	an error in the structure of a statement or expression of code
+ch07-037	[[1]]Matching
+ch07-039	Match the words with their corresponding definition.
+ch07-041	exception
+ch07-042	logic error
+ch07-043	runtime error
+ch07-044	syntax error
+ch07-046	Error in the structure of a statement or expression of code.
+ch07-047	Response to an unusual circumstance while a program is running.
+ch07-048	Error in which the program/code functions, but performs incorrectly.
+ch07-049	Error that occurs when a program encounters an issue during its execution.
+ch07-051	7. Exception Handling
+ch07-053	Remember, syntax errors occur more for people learning a new language.
+ch07-056	If we want the code to say when we can vote, what cases should it say when can and cannot?
+ch07-059	exception
+ch07-060	Response to an unusual circumstance while a program is running.
+ch07-061	logic error
+ch07-062	Error in which the program/code functions, but performs incorrectly.
+ch07-063	runtime error
+ch07-064	Error that occurs when a program encounters an issue during its execution.
+ch07-065	syntax error
+ch07-066	Error in the structure of a statement or expression of code.
+ch07-067	Feedback shows incorrect matches.

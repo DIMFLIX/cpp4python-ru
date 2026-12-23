@@ -1,0 +1,183 @@
+ch01-001	1. Introduction to C++ for Python Programmers
+ch01-003	Introduction to C++ for Python Programmers
+ch01-004	[[1]]Welcome to [[2+]]C++ for Python Programmers[[2-]]
+ch01-005	This short ebook is intended to help Python programmers or students with at least one term of Python programming experience learn the basics of the C++ programming language.
+ch01-006	This book is written using the build on what you know philosophy. In order to help you learn C++ we will start with a Python example and then implement the example in C++. We will also examine the strengths, weaknesses, and differences between these two languages. As such, this book does not attempt to replace the many good C++ reference books that are available. Please feel free to use this book for yourself, or as a resource for a course you are teaching.
+ch01-007	This ebook is published using a Creative Commons license to encourage you to use it, change it, and modify it for your own purposes. We would appreciate knowing what you think if you do use this book, and we would love to see any modifications or additions you make. Please, Fork Me!
+ch01-008	[[1]]Introduction
+ch01-009	This book assumes that you are already familiar with the [[1+]]Python[[1-]] programming language because Python will be the starting point for our journey into C++. We will begin by looking at a very simple C++ program to see how the C++ language looks, and we will discuss how we get a C++ program to run.
+ch01-010	Next, we will look at the primary constructs that are common to nearly all programming languages:
+ch01-011	Using code libraries
+ch01-012	Documenting with comments
+ch01-013	The main function
+ch01-014	Writing output to the screen
+ch01-015	Reading input from the keyboard
+ch01-016	Data types and operators
+ch01-017	Conditionals
+ch01-018	Loops
+ch01-019	Once we have the basics of C++ behind us we will move on to look at the additonal useful features of C++ including:
+ch01-020	Functions and their parameters
+ch01-021	File operations
+ch01-022	Exception handling
+ch01-023	Please note that this book is a work in progress. Updates and new versions are likely to be forthcoming.
+ch01-024	[[1]]Why Learn Another Programming Language?
+ch01-025	Python is a great language for beginning programming for several reasons. First, the syntax is both sparse and clear. Second, the underlying model of how objects and variables work is very consistent. Third, you can write powerful and interesting programs without a lot of work. However, Python is representative of one kind of language, called a dynamic language. One might think of Python as being fairly informal. Other languages, like C, C++, and Java are more formal.
+ch01-026	These other more formal languages have some advantages of their own. First, is speed: For very large programs C and C++ are likely to give you the best performance. Second, is their maintainability. Python requires you to remember certain things. For example if you set variable [[1]] to reference a turtle, and forget later that [[2]] is a turtle but try to invoke a string method on it, you will get an error. C++ protects you from this kind of error by forcing you to be upfront and formal about the type of object each variable is going to refer to.
+ch01-027	In one sense Python is representative of a whole class of interpreted languages, sometimes referred to as “scripting languages.” Other scripting languages include Ruby and Perl. C++ is representative of what one might call industrial strength languages. Industrial strength languages are good for projects with several or many people working on the project where being formal and careful about what you do may impact lots of other people. Languages in this category include C, C#, C++, Ada, and Java.
+ch01-028	The good news is that learning a second programming language is much easier than learning your first programming language because you will be able to draw upon your existing knowledge. Programming languages are likely to regularly change as time passes. As the field of computer science advances there are likely to be new programming languages that you will want or need to learn. There are certain features that most programming languages have in common such as variables, loops, conditionals, and functions. And there are other language features that are unique. If you know what is common in most languages, then in learning a new language, you need only to focus on what is different from the languages you already know.
+ch01-029	[[1]]Why Learn C++? Why not Java or Javascript?
+ch01-030	C++ is an enormous language which is very powerful because it is a high-level language that offers low-level features, but one only needs to learn a small part of the language to write effective code.
+ch01-031	C++ influenced many programming languages such as C#, Java, and other newer versions of C, so by learning C++, learning these other languages becomes much easier.
+ch01-032	C++ is an industrial strength programming language and is very often used today for large systems by large groups of people.
+ch01-033	C++ is particularly good at interacting directly with computer hardware, making execution very fast.
+ch01-034	C++ was the first widely used object-oriented programming (OOP) language, supporting the four primary features of OOP: abstraction, inheritance, polymorphism, and encapsulation.
+ch01-035	C++ allows the programmer to create and use a data type called a pointer explicitly, which can increase control over both memory and performance under certain circumstances.
+ch01-036	Because C++ is fast, it is currently the language of choice for virtual reality.
+ch01-037	Also, because C++ is fast, it is the language of choice of many 2D and 3D game engines.
+ch01-038	For all of the above reasons, even though C++ is an older language, it is still one of the top listed in job advertisements.
+ch01-039	[[1]]Let’s look at a C++ program
+ch01-040	A time honored tradition in computer science is to write a program called “hello world.” The “hello world” program is simple and easy. No logic errors are possible to make, so getting it to run relies only on understanding the syntax. Let’s look at an easy version of “hello world” in Python:
+ch01-042	Now, lets look at a more “complicated” version of the “hello world” program with a [[1]] function in Python:
+ch01-044	Next, lets look at the same program written in C++:
+ch01-046	The above program can alternatively be written as follows to allow better facilitate standard input and output:
+ch01-048	What we see is that at the core there are a few similarities with the complicated Python version, such as the [[1]] function and the string “Hello world”. However, in C++ there is a lot more stuff around the edges that make it harder to see the core of the program. Do not worry! An important skill for a computer scientist is to learn what to ignore and what to look at carefully. You will soon find that there are some elements of C++ that will fade into the background as you become used to seeing them. One thing that will help you is to learn a little bit more about C++.
+ch01-049	[[1]]Compilation
+ch01-050	A question you may have about this little program is “How would I run it on my own machine?” Running a C++ program is not as simple as running a Python program. The first big difference between C++ and Python is that Python is an [[1+]]interpreted language[[1-]] while C++ is a [[2+]]compiled language[[2-]]. We could run our Python programs in the Python [[3+]]interpreter[[3-]], and we were often quite happy to do that. In C++, running programs is a two step process.
+ch01-051	First, we must type the hello world program into a file and save that file using a name like [[1]] Once we have saved the file we [[2+]]compile[[2-]] it either from the command line or from an integrated development environment (IDE). Only after the program is compiled, can we run it.
+ch01-052	Now you may be wondering what good is this extra step? What does compiling do for us? There are a couple of important benefits we get from compiling:
+ch01-053	Early detection of errors
+ch01-054	Faster program execution
+ch01-055	The job of the compiler is to turn your C++ code into language that your machine can understand. We call the code that the computer understands [[1+]]machine code[[1-]]. The computer interprets the machine code much like the Python interpreter interprets your Python. However, since machine code is much closer to the native language of the computer, it can run faster.
+ch01-056	When the compiler does the translation it can find many different kinds of errors. For example if you make a typo or forget to declare a variable the compiler will find these and point them out to you before you ever run the program. We will look at some examples of errors that the compiler catches shortly. Chances are you may create some on your own very soon too, but first let’s talk about each of the statements in a C++ program.
+ch01-058	Match Compiler and Interpreter to the correct definition.
+ch01-060	Compiler
+ch01-061	Interpreter
+ch01-063	directly executes statements in a scripting language without requiring them to have been assembled into machine language
+ch01-064	generally transforms code written in a high-level language into a low-level language in order to create an executable program
+ch01-066	[[1]]Using headers and libraries
+ch01-067	Preprocessor directives in C++ appear as statements preceded by the hash sign [[1]]. These tell the preprocessor which file, header, or library to make available to the compiler. For example, [[2]] will make sure that the [[3]] library is available at compile time. Here, the term [[4+]]header[[4-]] is used for a type of C++ file that contains definitions of functions and variables, but not the function implementations.
+ch01-068	You can think of the [[1]] statement in C++ as working a bit like the [[2]] statement in Python. Python’s [[3]] statement directly accesses the code written in another file while the [[4]] statement in C++ copies classes and functions from another file.
+ch01-069	In Python, an import statement looks like:
+ch01-070	There are two ways to use [[1]] in C++:
+ch01-071	Here the angle-brackets [[1]] are used to include libraries or headers provided by the implementation, such as the headers in the standard library ([[2]], [[3]], etc.). The double quotes [[4]] are used for headers and files not provided by the implementation.
+ch01-072	[[1]]The main function
+ch01-073	Unlike Python, every C++ program [[1+]]must[[1-]] have a [[2]] function which begins with [[3]]. This [[4]] function is called implicitly instead of explicitly like we must do in Python when we have a main function. This is why you do not see an explicit function call invoking main.
+ch01-074	The [[1]] in [[2]] indicates that the [[3+]]return type[[3-]] of the [[4]] function will be an integer. The final line of the [[5]] C++ function is typically [[6]], so you can see that the program does actually return the integer 0. Here zero is returned to indicate successful completion of the [[7]] function. In case you are wondering why an integer is returned, if you do error handling in C++, instead of 0, you can alternatively return an integer error code representing a specific error when and where it occurs.
+ch01-075	C++ functions and other C++ code blocks are grouped together using the curly [[1]] brackets. These curly brackets are used much like tabbing is used in Python. Many people also use tabbing in C++ to indicate blocks, but tabs and other whitespace (mostly) have no inherent meaning in C++. Instead, the semi-colon ([[2]]) must be used to conclude most statements in C++.
+ch01-076	In fact, the following program will run perfectly even though the lack of meaningful spacing is more difficult for humans to read.
+ch01-078	As you program in C++, we strongly recommend you continue to use the kind of human-readable formatting you have become used to in Python. You will likely learn to appreciate this when you are debugging.
+ch01-079	Without peeking, see if you can put the following code in the correct order.
+ch01-081	Correctly rearrange the code below to implement hello world in C++:
+ch01-083	[[1]]Comments in C++
+ch01-084	Python and C++ both support comments that are not processed by the interpreter or compiler.
+ch01-085	Python’s single line comment begins with a hash ([[1]]). In C++, the equivalent is two forward slashes ([[2]]) In each case the rest of the line is treated as a comment and ignored by the interpreter or compiler.
+ch01-086	Python supports comments using triple quotes. Like Python, C++ also supports multi-line comments beginning with [[1]] and ending with [[2]].
+ch01-087	The triple quoted docstring in Python is often used for automatically processing documentation. There is no equivalent in the C++ standard to the triple-quoted docstring in Python. However, the symbol groups [[1]] and [[2]] are often used to indicate documentation blocks at the beginning of a class, program, or function, which is legal because the second asterisk [[3]] is simply treated as part of the multi-line comment. Certain libraries will also automatically process the text between these symbol groups, as a docstring for the documentation.
+ch01-088	[[1]]Standard Output
+ch01-089	We often have a need to interact with users, either to get data or to provide some sort of result. The C++ [[1]] library provides us with the functionality to get information from the standard input as well as to output information to the standard output. This input and output is handled by what is known as a [[2]].
+ch01-090	A [[1]] is essentially a channel in which data flows from the source to a destination (often called the “sink”.) Output streams send data out, and the standard output stream [[2]] sends character data to the screen. So, [[3]] stands for “character output”. Much like the Python [[4]] statement, [[5]] is used to print to the standard output device, which is typically your screen. When [[6]] is used, you will also see [[7]] used. When this odd set of symbols are used together, they are called the “output operator”. The output operator is used to direct output to the designated output device or file. The output operator can also be used to concatenate output, much like the “+” can be used to concatenate in Python.
+ch01-092	[[1]]Standard Input
+ch01-093	In addition to being able to output to the standard output, we want to be able to take input from the user. The command [[1]] is somewhat similar to [[2]] except, of course, it is used for getting character input. Input streams direct data from a source, such as the keyboard or a file. As you might have guessed, [[3]] stands for “character input” and it makes getting input from the standard input device (usually the keyboard) relatively easy. The input operator in C++ is [[4]].
+ch01-094	Here is an example that uses [[1]]:
+ch01-096	The active code below is an example of what getting input from the user might look like. Feel free to change 12.4 to other values!
+ch01-098	[[1]]Type Declarations
+ch01-099	In this example, you may note the line [[1]] which declares a new variable called [[2]] of type [[3]]. Just like functions, all variables in C++ must be declared before use, and they cannot change type. This is known as [[4+]]static typing[[4-]]. The line [[5]] essentially tells the compiler to set aside sufficient space for a floating point number, and to name this memory location [[6]] Then whatever the user types in will be stored in the [[7]] variable. Using the [[8]] function, we can write instructions that will prompt the user to enter data and then incorporate that data into further processing. For example, in the code above, the floating point number is doubled and then displayed!.
+ch01-100	We will talk more about type declarations in the section on data types, and we will go into more depth on input and output later when we discuss C++ streams and file handling.
+ch01-101	[[1]]Summary
+ch01-102	Now that we have run our “hello world” program, lets go back and look at it carefully to see what we can learn about the C++ language.
+ch01-104	This simple example illustrates a few very important rules:
+ch01-105	Everything in C++ must be declared as a specific type of object or variable, including declaring the return type for each function.
+ch01-106	Every C++ program must have a function which begins as [[1]], and ends with the statement [[2]] when successfully completed.
+ch01-107	C++ statements are ended by a semi-colon.
+ch01-108	White space is mostly meaningless in C++, but all C++ code blocks must be surrounded by curly brackets {}, rather than using indentation to delineate blocks as is done in Python.
+ch01-109	[[1]]Check yourself
+ch01-111	What symbol or set of symbols will begin a comment in C++ when the comment extends only to the end of the line?
+ch01-112	none of the above
+ch01-115	True or False: In both Python and C++, multi-line comments begin with [[1]] and end with [[2]].
+ch01-116	True
+ch01-117	False
+ch01-120	Given a variable called x. What statement will print the contents of x?
+ch01-121	cout x;
+ch01-122	output x;
+ch01-123	print x;
+ch01-124	none of the above
+ch01-127	What keyword from the Standard Library (std) is used in conjunction with the extraction operator to accept C++ input from the keyboard as the standard input?
+ch01-129	[[1]]Glossary
+ch01-130	[[1]] stands for “console input”. It is the standard input statement in C++.
+ch01-131	comment
+ch01-132	A comment is a programmer-readable explanation in the source code of a computer program ([[1]] single line comment, [[2]] Multiline comment).
+ch01-133	compiler
+ch01-134	A compiler generally transforms code written in a high-level programming language like C++ into a low-level programming language like machine code in order to create an executable program.
+ch01-135	[[1]] stands for “console output”. It is the standard output statement in C++.
+ch01-136	dynamically typed
+ch01-137	A dynamically typed programming languages is one in which variables need not necessarily be defined before they are used, and can change during execution.
+ch01-138	header
+ch01-139	Header files are library files that contain a variety of useful definitions. They are imported into any C++ program by using the pre-processor #include statement.
+ch01-140	#include
+ch01-141	Tells the preprocessor to treat the contents of a specified file as if they appear in the source program at the point where the directive appears.
+ch01-142	interpreter
+ch01-143	An interpreter directly executes statements in a scripting language without requiring them to have been compiled into machine language.
+ch01-144	machine code
+ch01-145	machine code is a computer program written in instructions that can be directly executed by a computer’s CPU.
+ch01-146	statically typed
+ch01-147	A statically typed programming languages is one in which variables must be defined before they are used and cannot change during execution.
+ch01-148	[[1]]Matching
+ch01-150	Drag each glossary term to its’ corresponding definition.
+ch01-152	cin
+ch01-153	comment
+ch01-154	compiler
+ch01-155	cout
+ch01-156	dynamically typed
+ch01-157	header
+ch01-158	#include
+ch01-159	interpreter
+ch01-160	machine code
+ch01-161	statically typed
+ch01-163	Programing language, in which variables need not necessarily be defined before they are used, and can change during execution.
+ch01-164	library files that contain a variety of useful definitions. They are imported into any C++ program by using the #include statement.
+ch01-165	Creates an executeable program by transforming code written in a high-level programming language into a low-level programming language.
+ch01-166	Standard output statement in C++.
+ch01-167	directly executes statements in a scripting language without requiring them to have been compiled into machine language
+ch01-168	a computer program written in instructions that can be directly executed by a computer’s CPU.
+ch01-169	a readable explanation in the source code of a computer program.
+ch01-170	Standard input statement in C++.
+ch01-171	Tells the preprocessor to treat the contents of a specified file as if they appear in the source program at the point where the directive appears.
+ch01-172	Programming language, in which variables must be defined before they are used and cannot change during execution.
+ch01-174	1. Introduction to C++ for Python Programmers
+ch01-176	Compiler
+ch01-177	generally transforms code written in a high-level language into a low-level language in order to create an executable program
+ch01-178	Interpreter
+ch01-179	directly executes statements in a scripting language without requiring them to have been assembled into machine language
+ch01-185	[[1+]]A.[[1-]] No, <!- is used in html to begin comments, but it is not used in C++.
+ch01-186	[[1+]]B.[[1-]] No, # is used in Python for comments, but in C++ it is used for compiler directives such as loading a code library.
+ch01-187	[[1+]]C.[[1-]] Correct!
+ch01-188	[[1+]]D.[[1-]] No, @ is not used in C++.
+ch01-189	[[1+]]E.[[1-]] One of the above is correct.
+ch01-193	[[1+]]A.[[1-]] Sorry, multi-line comments are possible in both languages, but they look different.
+ch01-194	[[1+]]B.[[1-]] Right! In C++ multiline comments begin with [[2]] and end with [[3]]. In Python, one could use a triple quoted string.
+ch01-198	[[1+]]A.[[1-]] Partially right. The object cout stands for character output and you need it, but you will also need to use the insertion operator <<.
+ch01-199	[[1+]]B.[[1-]] No, output is not a C++ command or object.
+ch01-200	[[1+]]C.[[1-]] No, print is a Python command, but is not used in C++.
+ch01-201	[[1+]]D.[[1-]] The correct statement would be “cout << x;” or “std:cout << x;” but the insertion operator is certainly needed.
+ch01-204	Right! It stands for character input.
+ch01-207	cin
+ch01-208	Standard input statement in C++.
+ch01-209	comment
+ch01-210	a readable explanation in the source code of a computer program.
+ch01-211	compiler
+ch01-212	Creates an executeable program by transforming code written in a high-level programming language into a low-level programming language.
+ch01-213	cout
+ch01-214	Standard output statement in C++.
+ch01-215	dynamically typed
+ch01-216	Programing language, in which variables need not necessarily be defined before they are used, and can change during execution.
+ch01-217	header
+ch01-218	library files that contain a variety of useful definitions. They are imported into any C++ program by using the #include statement.
+ch01-219	#include
+ch01-220	Tells the preprocessor to treat the contents of a specified file as if they appear in the source program at the point where the directive appears.
+ch01-221	interpreter
+ch01-222	directly executes statements in a scripting language without requiring them to have been compiled into machine language
+ch01-223	machine code
+ch01-224	a computer program written in instructions that can be directly executed by a computer’s CPU.
+ch01-225	statically typed
+ch01-226	Programming language, in which variables must be defined before they are used and cannot change during execution.
+ch01-227	Feedback shows incorrect matches.

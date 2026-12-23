@@ -1,0 +1,17 @@
+front-001	About this edition
+front-002	About this edition
+front-003	C++ for Python Programmers by Jan Pearce (Berea College) and Brad Miller (Runestone).
+front-004	This is an unofficial English-language offline edition of the authors’ Runestone textbook. It includes all eight chapters, preserves the examples and figures, and presents browser exercises as text with a separate answer key. Running code, automatic grading, and progress tracking remain features of the web edition. Two embedded file-handling examples are reproduced from the authors’ PreTeXt sources; the remaining one has equivalent code already shown in the Runestone text. Minor markup and figure-path corrections were made for offline reading.
+front-005	[[1+]]Original online textbook[[1-]]
+front-006	[[1+]]Author source · revision 1e8f38f6[[1-]]
+front-007	[[1+]]PreTeXt edition (author source)[[1-]]
+front-008	Runestone text © 2019 Janice L. Pearce and Bradley N. Miller. This noncommercial adaptation of the Runestone text is distributed under the [[1+]]Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International license[[1-]] (CC BY-NC-SA 4.0).
+front-009	The two separately marked PreTeXt listings are from the PreTeXt edition © 2018–2026 Dr. Jan Pearce, and are reproduced with minor markup and syntax corrections under [[1+]]Creative Commons Attribution–ShareAlike 4.0 International[[1-]].
+front-010	Reporting Typos or Other Problems
+front-011	Thank you for your help in improving this text. If you find a typo or other problem, you can visit the [[1+]]Github issue tracker[[1-]] giving as much information as needed to understand the problem. If you include the URL of the page where the problem occurred, this is especially helpful. Alternatively, you can contact the author [[2+]]Jan Pearce[[2-]] via email.
+front-012	Acknowledgements
+front-013	[[1]] Many thanks to Runestone for creating a very strong framework for open source computing books. Many thanks also to Berea College’s Labor Program for making it possible for students to undergraduate students to receive funding to contribute.
+front-014	Some sections of this book were originally written by Dr. Brad Miller as [[1+]]Java for Python Programmers[[1-]]. These were translated to the C++ language by Dr. Jan Pearce and a team of excellent students from Berea College. Other sections were originally written as course web pages by Dr. Jan Pearce.
+front-015	We would like to extend a special note of gratitude to [[1+]]Jesse Walker-Schadler[[1-]] who had the vision to create the [[2+]]CTurtle library[[2-]] which makes graphing in C++ particularly easy for Python programmers because it used the Python Turtle library syntax, and for his excellent work in porting it to Runestone.
+front-016	C++ for Python Programmers
+front-017	C++ for Python Programmers — Jan Pearce and Brad Miller
